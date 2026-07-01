@@ -114,7 +114,7 @@ const Home = () => {
             </div>
 
             <div className="flex flex-col md:flex-row justify-center gap-8 md:gap-16 lg:gap-24 mb-12 md:mb-24">
-              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white bg-opacity-50 rounded-xl p-6 scroll-reveal">
+              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white rounded-xl p-6 shadow-md border border-purple/10 scroll-reveal">
                 <img src="/img/service1.svg" alt="Service 1" className="h-24 md:h-32 lg:h-36 transition duration-300" />
                 <div className="flex flex-col flex-grow justify-center">
                   <h2 className="font-outfit text-purple text-xl md:text-2xl font-bold mt-4 mb-2">Provide Space for Creatives</h2>
@@ -123,7 +123,7 @@ const Home = () => {
                   </p>
                 </div>
               </div>
-              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white bg-opacity-50 rounded-xl p-6 scroll-reveal">
+              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white rounded-xl p-6 shadow-md border border-purple/10 scroll-reveal">
                 <img src="/img/service2.svg" alt="Service 2" className="h-24 md:h-32 lg:h-36 transition duration-300" />
                 <div className="flex flex-col flex-grow justify-center">
                   <h2 className="font-outfit text-purple text-xl md:text-2xl font-bold mt-4 mb-2">Promote Products</h2>
@@ -135,7 +135,7 @@ const Home = () => {
             </div>
 
             <div className="flex flex-col md:flex-row justify-center gap-8 md:gap-16 lg:gap-24">
-              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white bg-opacity-50 rounded-xl p-6 scroll-reveal">
+              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white rounded-xl p-6 shadow-md border border-purple/10 scroll-reveal">
                 <img src="/img/service3.svg" alt="Service 3" className="h-24 md:h-32 lg:h-36 transition duration-300" />
                 <div className="flex flex-col flex-grow justify-center">
                   <h2 className="font-outfit text-purple text-xl md:text-2xl font-bold mt-4 mb-2">Manage Inventory And Sales</h2>
@@ -144,7 +144,7 @@ const Home = () => {
                   </p>
                 </div>
               </div>
-              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white bg-opacity-50 rounded-xl p-6 scroll-reveal">
+              <div className="service-card flex flex-col items-center text-center w-full md:w-[340px] min-h-[300px] bg-white rounded-xl p-6 shadow-md border border-purple/10 scroll-reveal">
                 <img src="/img/service4.svg" alt="Service 4" className="h-24 md:h-32 lg:h-36 transition duration-300" />
                 <div className="flex flex-col flex-grow justify-center">
                   <h2 className="font-outfit text-purple text-xl md:text-2xl font-bold mt-4 mb-2">Timely Sales Remittance</h2>

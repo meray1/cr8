@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
+import { formatImageUrl } from '../utils/image'
 
 interface CartSidebarProps {
   isOpen: boolean
@@ -35,8 +36,9 @@ const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
     if (newQuantity > 0) {
       try {
         await updateCartQuantity(productId, newQuantity)
-      } catch (error: any) {
-        alert(error.message || 'Failed to update quantity')
+      } catch (error) {
+        const err = error as { message?: string }
+        alert(err.message || 'Failed to update quantity')
       }
     }
   }
@@ -69,7 +71,7 @@ const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
                 {cart.map(item => (
                   <div key={item.id} className="bg-gray-50 rounded-lg p-3 flex gap-3">
                     <img
-                      src={`https://cr8.dcism.org/${item.image || item.image_url}`}
+                      src={formatImageUrl(item.image || item.image_url)}
                       alt={item.product_name}
                       className="w-20 h-20 object-cover rounded"
                       onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}

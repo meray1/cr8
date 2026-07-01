@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Product, ProductVariant } from '../types'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
+import { formatImageUrl } from '../utils/image'
 
 interface ProductModalProps {
   product: Product | null
@@ -15,18 +16,20 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
   const [selectedImage, setSelectedImage] = useState('')
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(null)
   const [showLoginPrompt, setShowLoginPrompt] = useState(false)
+  const [loginPromptType, setLoginPromptType] = useState<'cart' | 'wishlist'>('cart')
   const navigate = useNavigate()
-  const { addToCart } = useCart()
+  const { addToCart, addToWishlist, wishlist } = useCart()
   const { user } = useAuth()
 
-  useEffect(() => {
-    if (product) {
-      const defaultVariant = product.variants && product.variants.length > 0 ? product.variants[0] : null
-      setSelectedVariant(defaultVariant)
-      setSelectedImage(defaultVariant ? `https://cr8.dcism.org/${defaultVariant.image}` : `https://cr8.dcism.org/${product.image}`)
-      setQuantity(1)
-    }
-  }, [product])
+  const [prevProductId, setPrevProductId] = useState<number | null>(null)
+
+  if (product && product.id !== prevProductId) {
+    setPrevProductId(product.id)
+    const defaultVariant = product.variants && product.variants.length > 0 ? product.variants[0] : null
+    setSelectedVariant(defaultVariant)
+    setSelectedImage(defaultVariant ? formatImageUrl(defaultVariant.image) : formatImageUrl(product.image))
+    setQuantity(1)
+  }
 
   if (!isOpen || !product) return null
 
@@ -48,6 +51,7 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
   const handleAddToCart = async () => {
     if (!user) {
       localStorage.setItem('redirectAfterLogin', JSON.stringify({ action: 'addToCart', productId: product.id, quantity, variantId: selectedVariant?.id }))
+      setLoginPromptType('cart')
       setShowLoginPrompt(true)
       return
     }
@@ -55,16 +59,31 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
       const variantId = selectedVariant?.id && typeof selectedVariant.id === 'number' ? selectedVariant.id : undefined
       await addToCart(product.id, quantity, variantId)
       onClose()
-    } catch (error: any) {
-      console.error('Failed to add to cart:', error)
-      alert(error.message || 'Failed to add to cart')
+    } catch (error) {
+      const err = error as { message?: string }
+      console.error('Failed to add to cart:', err)
+      alert(err.message || 'Failed to add to cart')
+    }
+  }
+
+  const handleAddToWishlist = async () => {
+    if (!user) {
+      localStorage.setItem('redirectAfterLogin', JSON.stringify({ action: 'addToWishlist', productId: product.id }))
+      setLoginPromptType('wishlist')
+      setShowLoginPrompt(true)
+      return
+    }
+    try {
+      await addToWishlist(product.id)
+    } catch (error) {
+      console.error('Wishlist error:', error)
     }
   }
 
   const handleVariantSelect = (variant: ProductVariant) => {
     setSelectedVariant(variant)
     const variantImage = variant.image || product.image
-    setSelectedImage(`https://cr8.dcism.org/${variantImage}`)
+    setSelectedImage(formatImageUrl(variantImage))
     setQuantity(1)
   }
 
@@ -133,7 +152,7 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
                         title={variant.name}
                       >
                         <img
-                          src={`https://cr8.dcism.org/${variant.image || product.image}`}
+                          src={formatImageUrl(variant.image || product.image)}
                           alt={variant.name}
                           className="w-16 h-16 object-cover rounded-sm"
                           onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
@@ -171,22 +190,40 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
                 </div>
               )}
 
-              <div className="mt-8">
+              <div className="mt-8 flex gap-3">
                 {currentVariant.quantity > 0 ? (
                   <button
                     onClick={handleAddToCart}
-                    className="w-full bg-purple hover:bg-dark-purple text-white py-3 px-6 rounded-full font-lilita text-lg transition"
+                    className="flex-1 bg-purple hover:bg-dark-purple text-white py-3 px-6 rounded-full font-lilita text-lg transition"
                   >
                     Add to Cart
                   </button>
                 ) : (
                   <button
                     disabled
-                    className="w-full bg-gray-400 text-white py-3 px-6 rounded-full font-lilita text-lg cursor-not-allowed"
+                    className="flex-1 bg-gray-400 text-white py-3 px-6 rounded-full font-lilita text-lg cursor-not-allowed"
                   >
                     Out of Stock
                   </button>
                 )}
+                <button
+                  onClick={handleAddToWishlist}
+                  className={`p-3 border-2 rounded-full transition flex-shrink-0 flex items-center justify-center ${
+                    wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id))
+                      ? 'bg-purple text-white border-purple'
+                      : 'border-purple hover:bg-purple hover:text-white text-purple'
+                  }`}
+                  title={wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'In Wishlist' : 'Add to Wishlist'}
+                >
+                  <svg 
+                    className="h-6 w-6" 
+                    fill={wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'currentColor' : 'none'}
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -252,13 +289,15 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
 
       {/* Login Prompt Modal */}
       {showLoginPrompt && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[70]">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[70] animate-fade-in">
           <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4 shadow-xl">
             <h2 className="font-lilita text-2xl text-dark-purple mb-4 text-center">
-              Log in to Add to Cart
+              {loginPromptType === 'wishlist' ? 'Log in to Like Items' : 'Log in to Add to Cart'}
             </h2>
-            <p className="text-gray-600 mb-6 text-center">
-              You need to be logged in to add items to your cart.
+            <p className="text-gray-600 mb-6 text-center font-outfit">
+              {loginPromptType === 'wishlist'
+                ? 'You need to be logged in to like items and add them to your wishlist.'
+                : 'You need to be logged in to add items to your cart.'}
             </p>
             <div className="flex gap-3">
               <button

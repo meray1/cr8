@@ -24,6 +24,8 @@ export default {
         'float': 'float 6s ease-in-out infinite',
         'slide-up': 'slideUp 0.5s ease-out',
         'fade-in': 'fadeIn 0.5s ease-out',
+        'pulse-slow': 'pulseSlow 2s ease-in-out infinite',
+        'bounce-in': 'bounceIn 0.5s ease-out',
       },
       keyframes: {
         float: {
@@ -37,6 +39,15 @@ export default {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' }
+        },
+        pulseSlow: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.5' }
+        },
+        bounceIn: {
+          '0%': { transform: 'scale(0)', opacity: '0' },
+          '50%': { transform: 'scale(1.15)' },
+          '100%': { transform: 'scale(1)', opacity: '1' }
         }
       }
     },

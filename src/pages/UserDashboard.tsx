@@ -559,16 +559,20 @@ const UserDashboard = () => {
     <div className="bg-bg-color h-screen flex flex-col overflow-hidden relative">
       {/* Background decorations */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
-          src="/img/blubber.png"
-          alt="Decoration"
-          className="absolute top-10 left-0 w-1/6 opacity-40 animate-float hidden lg:block"
-        />
-        <img
-          src="/img/bubber.png"
-          alt="Decoration"
-          className="absolute top-[400px] right-0 w-1/6 opacity-30 animate-float hidden lg:block"
-        />
+        <div className="absolute top-10 left-0 w-1/6 hidden lg:block animate-float">
+          <img
+            src="/img/blubber.png"
+            alt="Decoration"
+            className="w-full opacity-40 -scale-x-100"
+          />
+        </div>
+        <div className="absolute top-[400px] right-0 w-1/6 hidden lg:block animate-float">
+          <img
+            src="/img/bubber.png"
+            alt="Decoration"
+            className="w-full opacity-30 -scale-x-100"
+          />
+        </div>
       </div>
 
       <div className="relative z-10 h-full flex flex-col overflow-hidden">
@@ -582,7 +586,7 @@ const UserDashboard = () => {
 
           <div className="flex flex-col md:flex-row gap-8 flex-1 overflow-hidden min-h-0">
             {/* Sidebar */}
-            <aside className="w-full md:w-64 bg-white bg-opacity-50 rounded-xl p-6 flex-shrink-0 h-fit">
+            <aside className="w-full md:w-64 bg-white rounded-xl p-6 shadow-md border border-purple/10 flex-shrink-0 h-fit">
               <nav className="space-y-2">
                 <button
                   onClick={() => setActiveTab('profile')}
@@ -646,7 +650,7 @@ const UserDashboard = () => {
             </aside>
 
             {/* Main Content */}
-            <div className="flex-1 bg-white bg-opacity-50 rounded-xl p-8 overflow-auto min-h-0 h-fit max-h-full">
+            <div className="flex-1 bg-white rounded-xl p-8 shadow-md border border-purple/10 overflow-auto min-h-0 h-fit max-h-full">
               {activeTab === 'profile' && (
                 <div>
                   <h2 className="font-lilita text-dark-purple text-2xl mb-6">Profile Information</h2>

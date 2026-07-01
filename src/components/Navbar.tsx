@@ -25,14 +25,6 @@ const Navbar = ({ showSearch = false, hideWishlist = false, hideNotifications = 
   const [showNotifications, setShowNotifications] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
 
-  useEffect(() => {
-    if (user) {
-      loadUnreadCount()
-      const interval = setInterval(loadUnreadCount, 30000) // Check every 30 seconds
-      return () => clearInterval(interval)
-    }
-  }, [user])
-
   const loadUnreadCount = async () => {
     try {
       const response = await api.get('/notifications.php?action=unread-count')
@@ -43,6 +35,14 @@ const Navbar = ({ showSearch = false, hideWishlist = false, hideNotifications = 
       console.error('Failed to load unread count:', error)
     }
   }
+
+  useEffect(() => {
+    if (user) {
+      loadUnreadCount()
+      const interval = setInterval(loadUnreadCount, 30000) // Check every 30 seconds
+      return () => clearInterval(interval)
+    }
+  }, [user])
 
   // Auto-search with debounce (only when on shop page)
   useEffect(() => {
