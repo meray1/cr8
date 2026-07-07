@@ -110,6 +110,13 @@ const Navbar = ({ showSearch = false, hideWishlist = false, hideNotifications = 
                   SHOP
                 </Link>
               </li>
+              {user?.role === 'admin' && (
+                <li>
+                  <Link to="/admin" className="font-lilita text-purple hover:text-dark-purple transition-colors">
+                    ADMIN
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/contact" className="font-lilita text-dark-purple hover:text-purple transition-colors">
                   CONTACT US
@@ -270,6 +277,13 @@ const Navbar = ({ showSearch = false, hideWishlist = false, hideNotifications = 
                     SHOP
                   </Link>
                 </li>
+                {user?.role === 'admin' && (
+                  <li>
+                    <Link to="/admin" className="font-lilita text-purple hover:text-dark-purple transition-colors">
+                      ADMIN
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Link to="/contact" className="font-lilita text-dark-purple hover:text-purple transition-colors">
                     CONTACT US
@@ -328,6 +342,17 @@ const Navbar = ({ showSearch = false, hideWishlist = false, hideNotifications = 
               SHOP
             </Link>
           </li>
+          {user?.role === 'admin' && (
+            <li>
+              <Link
+                to="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-lilita text-2xl text-purple hover:text-light-purple"
+              >
+                ADMIN
+              </Link>
+            </li>
+          )}
           <li>
             <Link
               to="/contact"

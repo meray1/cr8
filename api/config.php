@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/mysqli_polyfill.php';
 // Handle CORS for development and production
 $allowed_origins = [
     'http://localhost:5173',

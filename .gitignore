@@ -30,3 +30,6 @@ dist-ssr
 
 # Build
 build/
+*.db
+*.sqlite
+*.tar.xz

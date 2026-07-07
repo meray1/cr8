@@ -15,6 +15,7 @@ import OrderHistory from './pages/OrderHistory'
 import Contact from './pages/Contact'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
+import AdminDashboard from './pages/AdminDashboard'
 
 function App() {
   return (
@@ -58,6 +59,11 @@ function App() {
             <Route path="/order-history" element={
               <ProtectedRoute>
                 <OrderHistory />
+              </ProtectedRoute>
+            } />
+            <Route path="/admin" element={
+              <ProtectedRoute requireAdmin>
+                <AdminDashboard />
               </ProtectedRoute>
             } />
           </Routes>

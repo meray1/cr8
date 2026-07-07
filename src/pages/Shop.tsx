@@ -447,9 +447,20 @@ const Shop = () => {
           </div>
         </div>
 
-      {/* Notification */}
+      {/* Premium Notification Toast */}
       {notification.show && (
-        <div className={`fixed top-20 right-4 z-50 px-6 py-3 rounded-lg shadow-lg ${notification.type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white font-outfit animate-fade-in`}>
+        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-6 py-4 rounded-full shadow-2xl backdrop-blur-md border ${
+          notification.type === 'success' 
+            ? 'bg-green-500/90 border-green-400 text-white shadow-green-500/20' 
+            : 'bg-red-500/90 border-red-400 text-white shadow-red-500/20'
+        } font-outfit font-medium flex items-center gap-3 animate-slide-up`}>
+          <span className="flex-shrink-0">
+            {notification.type === 'success' ? (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+            ) : (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            )}
+          </span>
           {notification.message}
         </div>
       )}
@@ -541,19 +552,20 @@ const Shop = () => {
                     </p>
                     <div className="mt-auto">
                       {product.quantity > 0 ? (
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 items-center mt-2">
                           <button
                             onClick={() => handleAddToCart(product.id)}
-                            className="flex-1 bg-purple text-white font-outfit py-2 px-4 rounded-full hover:bg-dark-purple transition text-sm"
+                            className="flex-1 bg-purple text-white font-outfit py-2.5 px-4 rounded-full hover:bg-dark-purple hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md hover:shadow-lg text-sm font-semibold flex items-center justify-center gap-2"
                           >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                             Add to Cart
                           </button>
                           <button
                             onClick={() => handleAddToWishlist(product.id)}
-                            className={`p-2 border-2 rounded-full transition flex-shrink-0 ${
+                            className={`p-2.5 border-2 rounded-full transition-all flex-shrink-0 hover:scale-110 active:scale-95 ${
                               wishlist.some(item => Number(item.product_id) === Number(product.id))
-                                ? 'bg-purple text-white border-purple'
-                                : 'border-purple hover:bg-purple hover:text-white'
+                                ? 'bg-red-50 text-red-500 border-red-200'
+                                : 'bg-white text-gray-400 border-gray-200 hover:text-red-400 hover:border-red-200 hover:bg-red-50/50'
                             }`}
                             title={wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'In Wishlist' : 'Add to Wishlist'}
                           >
@@ -568,7 +580,7 @@ const Shop = () => {
                           </button>
                         </div>
                       ) : (
-                        <button disabled className="w-full bg-gray-400 text-white font-outfit py-2 px-4 rounded-full cursor-not-allowed text-sm">
+                        <button disabled className="w-full mt-2 bg-gray-100 text-gray-400 font-outfit py-2.5 px-4 rounded-full cursor-not-allowed text-sm font-medium border border-gray-200">
                           Out of Stock
                         </button>
                       )}

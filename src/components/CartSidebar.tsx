@@ -52,8 +52,7 @@ const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
   return (
     <>
       <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={onClose}></div>
-      <div className="fixed top-0 right-0 h-full w-80 md:w-96 bg-white shadow-lg z-50 transform transition-transform duration-300">
-        <div className="flex flex-col h-full">
+      <div className="fixed top-0 right-0 h-screen w-80 md:w-96 bg-white shadow-lg z-50 transform transition-transform duration-300 flex flex-col">
           <div className="p-4 border-b flex justify-between items-center bg-dark-purple text-white">
             <h2 className="text-xl font-lilita">Your Cart</h2>
             <button onClick={onClose} className="hover:text-light-purple transition-colors">
@@ -63,48 +62,67 @@ const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
             </button>
           </div>
           
-          <div className="p-4 overflow-y-auto flex-1">
+          <div className="p-4 overflow-y-auto flex-1 bg-gray-50">
             {cart.length === 0 ? (
-              <p className="text-center text-gray-500 font-outfit mt-8">Your cart is empty</p>
+              <div className="flex flex-col items-center justify-center h-full text-gray-400">
+                <svg className="w-20 h-20 mb-4 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <p className="font-outfit text-lg font-medium">Your cart is feeling light</p>
+                <p className="font-outfit text-sm mt-1">Time to add some amazing art!</p>
+              </div>
             ) : (
               <div className="space-y-4">
                 {cart.map(item => (
-                  <div key={item.id} className="bg-gray-50 rounded-lg p-3 flex gap-3">
+                  <div key={item.id} className="relative bg-white rounded-xl p-3 flex gap-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-200 group">
                     <img
                       src={formatImageUrl(item.image || item.image_url)}
                       alt={item.product_name}
-                      className="w-20 h-20 object-cover rounded"
+                      className="w-24 h-24 object-cover rounded-lg border border-gray-100 group-hover:scale-[1.02] transition-transform duration-200"
                       onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
                     />
-                    <div className="flex-1">
-                      <h4 className="font-outfit font-bold text-sm text-dark-purple truncate">{item.product_name}</h4>
-                      <p className="font-outfit text-xs text-gray-600">{item.artist_name}</p>
-                      <p className="font-outfit font-bold text-purple mt-1">₱{item.price.toFixed(2)}</p>
+                    <div className="flex-1 flex flex-col justify-between py-1">
+                      <div>
+                        <h4 className="font-outfit font-bold text-base text-dark-purple line-clamp-1">{item.product_name}</h4>
+                        <p className="font-outfit text-xs text-gray-500 mt-0.5">{item.artist_name || 'Creative Artist'}</p>
+                        {item.variant_name && (
+                          <span className="inline-block px-2 py-0.5 bg-purple bg-opacity-10 text-purple text-xs rounded-full mt-1 font-medium">
+                            {item.variant_name}
+                          </span>
+                        )}
+                      </div>
                       
-                      <div className="flex items-center gap-2 mt-2">
-                        <button
-                          onClick={() => handleQuantityChange(item.product_id, item.quantity - 1)}
-                          className="w-6 h-6 rounded-full bg-purple text-white flex items-center justify-center hover:bg-dark-purple transition"
-                          disabled={item.quantity <= 1}
-                        >
-                          -
-                        </button>
-                        <span className="text-sm font-outfit w-8 text-center">{item.quantity}</span>
-                        <button
-                          onClick={() => handleQuantityChange(item.product_id, item.quantity + 1)}
-                          className="w-6 h-6 rounded-full bg-purple text-white flex items-center justify-center hover:bg-dark-purple transition"
-                          disabled={item.quantity >= (item.stock || 99)}
-                        >
-                          +
-                        </button>
-                        <button
-                          onClick={() => handleRemove(item.product_id)}
-                          className="ml-auto text-xs border border-red-500 text-red-500 px-2 py-1 rounded-full hover:bg-red-500 hover:text-white transition"
-                        >
-                          Remove
-                        </button>
+                      <div className="flex items-center justify-between mt-3">
+                        <p className="font-outfit font-bold text-purple text-lg">₱{item.price.toFixed(2)}</p>
+                        
+                        <div className="flex items-center gap-3 bg-gray-50 px-2 py-1 rounded-full border border-gray-200">
+                          <button
+                            onClick={() => handleQuantityChange(item.product_id, item.quantity - 1)}
+                            className="w-7 h-7 rounded-full text-dark-purple hover:bg-white hover:shadow-sm flex items-center justify-center transition-all disabled:opacity-30 disabled:hover:bg-transparent"
+                            disabled={item.quantity <= 1}
+                          >
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4"/></svg>
+                          </button>
+                          <span className="text-sm font-outfit font-medium w-4 text-center">{item.quantity}</span>
+                          <button
+                            onClick={() => handleQuantityChange(item.product_id, item.quantity + 1)}
+                            className="w-7 h-7 rounded-full text-dark-purple hover:bg-white hover:shadow-sm flex items-center justify-center transition-all disabled:opacity-30 disabled:hover:bg-transparent"
+                            disabled={item.quantity >= (item.stock || 99)}
+                          >
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/></svg>
+                          </button>
+                        </div>
                       </div>
                     </div>
+                    <button
+                      onClick={() => handleRemove(item.product_id)}
+                      className="absolute top-4 right-4 text-gray-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200"
+                      title="Remove item"
+                    >
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
                   </div>
                 ))}
               </div>
@@ -125,7 +143,6 @@ const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
               </button>
             </div>
           )}
-        </div>
       </div>
 
       {/* Login Prompt Modal */}

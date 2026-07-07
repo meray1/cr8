@@ -30,8 +30,7 @@ const WishlistSidebar = ({ isOpen, onClose }: WishlistSidebarProps) => {
   return (
     <>
       <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={onClose}></div>
-      <div className="fixed top-0 right-0 h-full w-80 md:w-96 bg-white shadow-lg z-50 transform transition-transform duration-300">
-        <div className="flex flex-col h-full">
+      <div className="fixed top-0 right-0 h-screen w-80 md:w-96 bg-white shadow-lg z-50 transform transition-transform duration-300 flex flex-col">
           <div className="p-4 border-b flex justify-between items-center bg-dark-purple text-white">
             <h2 className="text-xl font-lilita">Your Wishlist</h2>
             <button onClick={onClose} className="hover:text-light-purple transition-colors">
@@ -77,7 +76,6 @@ const WishlistSidebar = ({ isOpen, onClose }: WishlistSidebarProps) => {
               </div>
             )}
           </div>
-        </div>
       </div>
     </>
   )
