@@ -1,10 +1,14 @@
 <?php
+// The SQLite shim (class LocalSqliteMysqli) is always safe to load — it no longer
+// redeclares the built-in `mysqli` class. We only USE it when running under PHP's
+// built-in dev server locally; on the school's Apache server we use real MySQL.
 require_once __DIR__ . '/mysqli_polyfill.php';
+define('USE_SQLITE', strpos($_SERVER['SERVER_SOFTWARE'] ?? '', 'Development Server') !== false);
 // Handle CORS for development and production
 $allowed_origins = [
     'http://localhost:5173',
     'http://localhost:5174',
-    'https://cr8.dcism.org',
+    'https://cr8appdev.dcism.org',
     'https://cr8admin.dcism.org'
 ];
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -23,14 +27,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
-// Database configuration - Same as cr8admin
+// Database configuration for cr8appdev.dcism.org
+// If 'localhost' fails to connect on the server, change it to 'dbadmin.dcism.org'.
 define('DB_HOST', 'localhost');
-define('DB_USER', 's24102191_cr8db');
-define('DB_PASS', 'cr8db!!!');
-define('DB_NAME', 's24102191_cr8db');
+define('DB_USER', 's24103795_cr8appdev');
+define('DB_PASS', 'Asd1234123'); // <-- set the password for s24103795_cr8appdev
+define('DB_NAME', 's24103795_cr8appdev');
 
 function getDbConnection() {
-    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+    $conn = USE_SQLITE
+        ? new LocalSqliteMysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME)
+        : new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
     if ($conn->connect_error) {
         http_response_code(500);
         echo json_encode(['error' => 'Database connection failed']);

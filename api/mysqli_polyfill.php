@@ -58,7 +58,7 @@ class mysqli_result_polyfill {
     }
 }
 
-class mysqli {
+class LocalSqliteMysqli {
     private $pdo;
     public $connect_error = null;
     public $error = null;

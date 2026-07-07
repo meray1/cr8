@@ -282,7 +282,7 @@ const ManageProducts = () => {
                       <tr key={product.id} className="border-b hover:bg-gray-50">
                         <td className="py-3 px-4">
                           <img 
-                            src={`https://cr8.dcism.org/${product.image}`} 
+                            src={`https://cr8appdev.dcism.org/${product.image}`} 
                             alt={product.product_name} 
                             className="w-16 h-16 object-cover rounded"
                             onError={(e) => { 
@@ -360,7 +360,7 @@ const ManageProducts = () => {
                 {editingProduct && editingProduct.image && (
                   <div className="mb-2">
                     <p className="text-sm text-gray-600 mb-1">Current image:</p>
-                    <img src={`https://cr8.dcism.org/${editingProduct.image}`} alt="Current" className="h-20 w-20 object-cover rounded" />
+                    <img src={`https://cr8appdev.dcism.org/${editingProduct.image}`} alt="Current" className="h-20 w-20 object-cover rounded" />
                   </div>
                 )}
                 <input
@@ -437,7 +437,7 @@ const ManageProducts = () => {
                         <label className="block text-xs text-gray-600 mb-1">Image</label>
                         {editingProduct && editingProduct.variants && editingProduct.variants[index]?.image && (
                           <div className="mb-1">
-                            <img src={`https://cr8.dcism.org/${editingProduct.variants[index].image}`} alt="Current variant" className="h-16 w-16 object-cover rounded" />
+                            <img src={`https://cr8appdev.dcism.org/${editingProduct.variants[index].image}`} alt="Current variant" className="h-16 w-16 object-cover rounded" />
                             <p className="text-xs text-gray-500">Current image</p>
                           </div>
                         )}

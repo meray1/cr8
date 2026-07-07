@@ -7,7 +7,7 @@ require_once 'config.php';
 // Add CORS headers for React app
 header('Content-Type: application/json');
 header('Access-Control-Allow-Credentials: true');
-header('Access-Control-Allow-Origin: https://cr8.dcism.org');
+header('Access-Control-Allow-Origin: https://cr8appdev.dcism.org');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
@@ -245,7 +245,7 @@ switch ($action) {
             $mail->addAddress($email);
             $mail->isHTML(true);
             $mail->Subject = 'Password Reset Request for CR8 Shop';
-            $reset_link = "https://cr8.dcism.org/#/reset-password?token=" . $resetToken;
+            $reset_link = "https://cr8appdev.dcism.org/#/reset-password?token=" . $resetToken;
             $mail->Body = "Hello,<br><br>Please click the link below to reset your password. This link will expire in 24 hours.<br><br><a href='{$reset_link}' style='display: inline-block; padding: 12px 24px; background-color: #7c3aed; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;'>Reset Your Password</a><br><br>Or copy this link: {$reset_link}<br><br>If you did not request this, please ignore this email.<br><br>Thank you,<br>CR8 Team";
 
             if (!$mail->send()) {

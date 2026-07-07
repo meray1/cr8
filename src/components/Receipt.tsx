@@ -66,7 +66,7 @@ const Receipt = ({ isOpen, onClose, orderData }: ReceiptProps) => {
               <img src="/img/cr8-logo.png" alt="CR8 Logo" className="w-24 h-24 mx-auto mb-4" />
               <h1 className="font-poetsen text-3xl text-darkest-purple mb-2">CR8 Cebu</h1>
               <p className="text-gray-600 font-outfit text-sm">Creative Marketplace</p>
-              <p className="text-gray-600 font-outfit text-sm">cr8.dcism.org</p>
+              <p className="text-gray-600 font-outfit text-sm">cr8appdev.dcism.org</p>
             </div>
 
             {/* Order Information */}

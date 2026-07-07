@@ -172,7 +172,7 @@ const UserDashboard = () => {
       formData.append('proof_delivery', file)
       formData.append('order_id', orderId.toString())
 
-      const response = await fetch('https://cr8.dcism.org/api/orders.php?action=upload-proof', {
+      const response = await fetch('https://cr8appdev.dcism.org/api/orders.php?action=upload-proof', {
         method: 'POST',
         credentials: 'include',
         body: formData
@@ -730,7 +730,7 @@ const UserDashboard = () => {
                       {wishlist.map(item => (
                         <div key={item.id} className="flex gap-4 bg-white p-4 rounded-lg">
                           <img 
-                            src={`https://cr8.dcism.org/${item.image || item.image_url}`} 
+                            src={`https://cr8appdev.dcism.org/${item.image || item.image_url}`} 
                             alt={item.product_name} 
                             className="w-24 h-24 object-cover rounded" 
                             onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
@@ -827,7 +827,7 @@ const UserDashboard = () => {
                                           .map((item, idx) => (
                                           <div key={idx} className="flex items-center gap-3 bg-gray-50 rounded-lg p-3">
                                             <img 
-                                              src={item.image_url || `https://cr8.dcism.org/${item.image}`}
+                                              src={item.image_url || `https://cr8appdev.dcism.org/${item.image}`}
                                               alt={item.product_name}
                                               className="w-16 h-16 object-cover rounded"
                                               onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
@@ -969,7 +969,7 @@ const UserDashboard = () => {
                                       <div className="border-t pt-4 mt-4">
                                         <p className="text-sm font-bold text-green-600 mb-2">✓ Proof of Delivery Submitted</p>
                                         <img 
-                                          src={`https://cr8.dcism.org/${order.proof_delivery}`}
+                                          src={`https://cr8appdev.dcism.org/${order.proof_delivery}`}
                                           alt="Proof of delivery"
                                           className="max-w-xs h-auto rounded border"
                                         />
@@ -1063,7 +1063,7 @@ const UserDashboard = () => {
                             <tr key={product.id} className="border-b hover:bg-white hover:bg-opacity-50">
                               <td className="py-3 px-4">
                                 <img 
-                                  src={`https://cr8.dcism.org/${product.image}`} 
+                                  src={`https://cr8appdev.dcism.org/${product.image}`} 
                                   alt={product.product_name} 
                                   className="w-16 h-16 object-cover rounded"
                                   onError={(e) => { 
@@ -1147,7 +1147,7 @@ const UserDashboard = () => {
                               <div key={product.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                                 <div className="flex items-center gap-3">
                                   <img
-                                    src={`https://cr8.dcism.org/${product.image}`}
+                                    src={`https://cr8appdev.dcism.org/${product.image}`}
                                     alt={product.product_name}
                                     className="w-12 h-12 object-cover rounded"
                                     onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
@@ -1268,7 +1268,7 @@ const UserDashboard = () => {
                 {editingProduct && editingProduct.image && (
                   <div className="mb-2">
                     <p className="text-sm text-gray-600 mb-1 font-outfit">Current image:</p>
-                    <img src={`https://cr8.dcism.org/${editingProduct.image}`} alt="Current" className="h-20 w-20 object-cover rounded" />
+                    <img src={`https://cr8appdev.dcism.org/${editingProduct.image}`} alt="Current" className="h-20 w-20 object-cover rounded" />
                   </div>
                 )}
                 <input
@@ -1346,7 +1346,7 @@ const UserDashboard = () => {
                         <label className="block text-xs text-gray-600 mb-1 font-outfit">Image</label>
                         {variant.existingImage && !variant.image && (
                           <div className="mb-2 flex items-center gap-2">
-                            <img src={`https://cr8.dcism.org/${variant.existingImage}`} alt="Current variant" className="h-16 w-16 object-cover rounded border border-gray-300" />
+                            <img src={`https://cr8appdev.dcism.org/${variant.existingImage}`} alt="Current variant" className="h-16 w-16 object-cover rounded border border-gray-300" />
                             <span className="text-xs text-gray-600 font-outfit">Current image</span>
                           </div>
                         )}

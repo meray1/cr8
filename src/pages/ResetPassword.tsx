@@ -3,7 +3,7 @@ import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import Navbar from '../components/Navbar';
 
-const API_URL = 'https://cr8.dcism.org/api';
+const API_URL = 'https://cr8appdev.dcism.org/api';
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
