@@ -4,7 +4,11 @@ import { Product } from '../types'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 import ProductModal from '../components/ProductModal'
+import { Button } from '../components/ui/Button'
+import { Modal } from '../components/ui/Modal'
+import { Badge } from '../components/ui/Badge'
 import api from '../services/api'
 import { formatImageUrl } from '../utils/image'
 
@@ -360,18 +364,13 @@ const Shop = () => {
     return pages
   }
 
-  const getStockBadge = (quantity: number): { text: string; className: string } | null => {
-    if (quantity <= 0) return { text: 'Out of Stock', className: 'bg-red-500 text-white' }
-    if (quantity <= 5) return { text: 'Low Stock', className: 'bg-yellow-500 text-white' }
-    return null // Don't show badge for normal stock levels
-  }
-
   const showNotification = (message: string, type: 'success' | 'error' = 'success') => {
     setNotification({ show: true, message, type })
     setTimeout(() => setNotification({ show: false, message: '', type: 'success' }), 3000)
   }
 
-  const handleAddToCart = async (productId: number) => {
+  const handleAddToCart = async (productId: number, e: React.MouseEvent) => {
+    e.stopPropagation()
     if (!user) {
       localStorage.setItem('redirectAfterLogin', JSON.stringify({ action: 'addToCart', productId }))
       setLoginPromptType('cart')
@@ -387,7 +386,8 @@ const Shop = () => {
     }
   }
 
-  const handleAddToWishlist = async (productId: number) => {
+  const handleAddToWishlist = async (productId: number, e: React.MouseEvent) => {
+    e.stopPropagation()
     if (!user) {
       localStorage.setItem('redirectAfterLogin', JSON.stringify({ action: 'addToWishlist', productId }))
       setLoginPromptType('wishlist')
@@ -407,45 +407,19 @@ const Shop = () => {
 
   if (loading) {
     return (
-      <div className="bg-bg-color min-h-screen flex justify-center items-center">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-purple"></div>
+      <div className="bg-background min-h-screen flex justify-center items-center">
+        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-primary"></div>
       </div>
     )
   }
 
   return (
-    <div className="bg-bg-color min-h-screen relative overflow-x-clip">
-      {/* Background decorations */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-0 w-1/6 hidden lg:block animate-float">
-          <img
-            src="/img/bubber.png"
-            alt="Decoration"
-            className="w-full opacity-40 -scale-x-100"
-          />
-        </div>
-        <div className="absolute top-[500px] left-0 w-1/6 hidden lg:block animate-float">
-          <img
-            src="/img/blubber.png"
-            alt="Decoration"
-            className="w-full opacity-40 -scale-x-100"
-          />
-        </div>
-        <div className="absolute top-[1000px] right-0 w-1/6 hidden lg:block animate-float">
-          <img
-            src="/img/bubber.png"
-            alt="Decoration"
-            className="w-full opacity-30 -scale-x-100"
-          />
+    <div className="bg-background min-h-screen flex flex-col font-sans">
+      <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b">
+        <div className="px-4 md:px-10 lg:px-20 mx-auto">
+          <Navbar showSearch={true} />
         </div>
       </div>
-
-      <div className="relative z-10">
-        <div className="sticky top-0 z-30 bg-bg-color/95 backdrop-blur-md shadow-sm py-2">
-          <div className="px-4 md:px-10 lg:px-20 mx-auto">
-            <Navbar showSearch={true} />
-          </div>
-        </div>
 
       {/* Premium Notification Toast */}
       {notification.show && (
@@ -453,7 +427,7 @@ const Shop = () => {
           notification.type === 'success' 
             ? 'bg-green-500/90 border-green-400 text-white shadow-green-500/20' 
             : 'bg-red-500/90 border-red-400 text-white shadow-red-500/20'
-        } font-outfit font-medium flex items-center gap-3 animate-slide-up`}>
+        } font-medium flex items-center gap-3 animate-slide-up`}>
           <span className="flex-shrink-0">
             {notification.type === 'success' ? (
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
@@ -465,233 +439,234 @@ const Shop = () => {
         </div>
       )}
 
-      <main className="px-4 md:px-10 lg:px-20 mx-auto py-6">
-        <div className="flex gap-6 items-start">
+      <main className="flex-1 px-4 md:px-10 lg:px-20 mx-auto py-12 w-full max-w-7xl">
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
           {/* Filters Sidebar */}
-          <div className="hidden lg:block w-64 flex-shrink-0 sticky top-48 z-20 self-start">
-            <div className="bg-white rounded-xl p-6 shadow-md border border-purple/10">
-              <h3 className="font-poetsen text-dark-purple text-xl mb-4">Filters</h3>
+          <div className="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-32 z-20">
+            <div className="bg-card rounded-xl p-6 border shadow-sm">
+              <h3 className="font-semibold text-lg mb-4 text-foreground">Filters</h3>
               
-              <div className="mb-4">
-                <label className="block font-outfit text-dark-purple font-semibold mb-2">Artist</label>
-                <select
-                  value={selectedArtist}
-                  onChange={(e) => setSelectedArtist(e.target.value)}
-                  className="w-full px-3 py-2 border-2 border-dark-purple rounded-lg focus:outline-none focus:ring-2 focus:ring-purple font-outfit"
-                >
-                  <option value="">All Artists</option>
-                  {artists.map(artist => (
-                    <option key={artist.id} value={artist.id}>{artist.artist_name}</option>
-                  ))}
-                </select>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Artist</label>
+                  <select
+                    value={selectedArtist}
+                    onChange={(e) => setSelectedArtist(e.target.value)}
+                    className="w-full px-3 py-2 border rounded-md bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-input"
+                  >
+                    <option value="">All Artists</option>
+                    {artists.map(artist => (
+                      <option key={artist.id} value={artist.id}>{artist.artist_name}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Products Grid */}
-          <div className="flex-1">
-            <div className="mb-6 flex items-center justify-between">
-              <p className="font-outfit text-dark-purple">
-                Showing {paginatedProducts.length} of {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''}
+          <div className="flex-1 w-full">
+            <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">
+                Showing <span className="font-medium text-foreground">{paginatedProducts.length}</span> of <span className="font-medium text-foreground">{filteredProducts.length}</span> products
               </p>
               {totalPages > 1 && (
-                <p className="font-outfit text-dark-purple text-sm opacity-70">
+                <p className="text-sm text-muted-foreground">
                   Page {safePage} of {totalPages}
                 </p>
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-5">
-              {paginatedProducts.map(product => {
-                const stockBadge = getStockBadge(product.quantity)
-                return (
-                <div key={product.id} className="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl border border-purple/10 hover:border-purple/30 transition-all duration-300 flex flex-col">
-                  <div 
-                    className="aspect-square bg-gray-100 relative overflow-hidden cursor-pointer"
+            {filteredProducts.length === 0 ? (
+              <div className="text-center py-20 bg-secondary/30 rounded-xl border border-dashed">
+                <svg className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+                <h3 className="text-lg font-medium text-foreground mb-1">No products found</h3>
+                <p className="text-muted-foreground">Try adjusting your search or filter to find what you're looking for.</p>
+                {(searchParams.get('search') || selectedArtist) && (
+                  <Button 
+                    variant="outline" 
+                    className="mt-6"
                     onClick={() => {
-                      setSelectedProduct(product)
-                      setShowProductModal(true)
+                      setSelectedArtist('');
+                      // You'd typically also want to clear the search param here, but for simplicity we rely on the Navbar or manual clear
                     }}
                   >
-                    <img
-                      src={formatImageUrl(product.image)}
-                      alt={product.product_name}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
-                    />
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-darkest-purple/0 group-hover:bg-darkest-purple/20 transition-colors duration-300 flex items-center justify-center">
-                      <span className="font-outfit text-white text-sm font-semibold bg-purple/80 px-4 py-2 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 backdrop-blur-sm">
-                        Quick View
-                      </span>
-                    </div>
-                    {/* Stock badge */}
-                    {stockBadge && (
-                      <span className={`absolute top-2 right-2 ${stockBadge.className} text-xs font-outfit font-semibold px-2.5 py-1 rounded-full shadow-sm`}>
-                        {stockBadge.text}
-                      </span>
-                    )}
-                  </div>
-                  <div className="p-4 flex flex-col flex-grow">
-                    <h3 
-                      className="font-outfit font-bold text-dark-purple text-lg mb-1 truncate cursor-pointer hover:text-purple transition-colors"
+                    Clear Filters
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+                {paginatedProducts.map(product => {
+                  return (
+                  <div key={product.id} className="group flex flex-col bg-card rounded-xl overflow-hidden border hover:shadow-lg transition-all duration-300">
+                    <div 
+                      className="relative aspect-[4/3] bg-secondary overflow-hidden cursor-pointer"
                       onClick={() => {
                         setSelectedProduct(product)
                         setShowProductModal(true)
                       }}
                     >
-                      {product.product_name}
-                    </h3>
-                    <p className="font-outfit text-sm text-purple/70 mb-2">{product.artist_name}</p>
-                    <p className="font-outfit text-dark-purple font-bold text-xl mb-2">
-                      ₱{product.price.toFixed(2)}
-                    </p>
-                    <p className="font-outfit text-sm text-gray-600 mb-4 line-clamp-2 flex-grow">
-                      {product.description || product.product_description}
-                    </p>
-                    <div className="mt-auto">
-                      {product.quantity > 0 ? (
-                        <div className="flex gap-2 items-center mt-2">
-                          <button
-                            onClick={() => handleAddToCart(product.id)}
-                            className="flex-1 bg-purple text-white font-outfit py-2.5 px-4 rounded-full hover:bg-dark-purple hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md hover:shadow-lg text-sm font-semibold flex items-center justify-center gap-2"
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                            Add to Cart
-                          </button>
-                          <button
-                            onClick={() => handleAddToWishlist(product.id)}
-                            className={`p-2.5 border-2 rounded-full transition-all flex-shrink-0 hover:scale-110 active:scale-95 ${
-                              wishlist.some(item => Number(item.product_id) === Number(product.id))
-                                ? 'bg-red-50 text-red-500 border-red-200'
-                                : 'bg-white text-gray-400 border-gray-200 hover:text-red-400 hover:border-red-200 hover:bg-red-50/50'
-                            }`}
-                            title={wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'In Wishlist' : 'Add to Wishlist'}
-                          >
-                            <svg 
-                              className="h-5 w-5" 
-                              fill={wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'currentColor' : 'none'}
-                              viewBox="0 0 24 24" 
-                              stroke="currentColor"
-                            >
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.5l1.318-1.182a4.5 4.5 0 116.364 6.364L12 21l-7.682-7.318a4.5 4.5 0 010-6.364z" />
-                            </svg>
-                          </button>
+                      <img
+                        src={formatImageUrl(product.image)}
+                        alt={product.product_name}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
+                      />
+                      
+                      {/* Hover Actions */}
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-[2px]">
+                        <Button 
+                          variant="secondary" 
+                          size="icon" 
+                          className="h-10 w-10 rounded-full bg-background hover:bg-background/90 text-foreground shadow-sm"
+                          onClick={(e) => handleAddToWishlist(product.id, e)}
+                        >
+                          <svg className={`h-5 w-5 ${wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'fill-destructive text-destructive' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.5l1.318-1.182a4.5 4.5 0 116.364 6.364L12 21l-7.682-7.318a4.5 4.5 0 010-6.364z" />
+                          </svg>
+                          <span className="sr-only">Add to wishlist</span>
+                        </Button>
+                        <Button 
+                          className="rounded-full shadow-sm"
+                          disabled={product.quantity <= 0}
+                          onClick={(e) => handleAddToCart(product.id, e)}
+                        >
+                          {product.quantity > 0 ? 'Add to Cart' : 'Out of Stock'}
+                        </Button>
+                      </div>
+
+                      {/* Stock Badges */}
+                      {product.quantity <= 0 ? (
+                        <div className="absolute top-3 right-3">
+                          <Badge variant="destructive" className="shadow-sm">Out of Stock</Badge>
                         </div>
-                      ) : (
-                        <button disabled className="w-full mt-2 bg-gray-100 text-gray-400 font-outfit py-2.5 px-4 rounded-full cursor-not-allowed text-sm font-medium border border-gray-200">
-                          Out of Stock
-                        </button>
-                      )}
+                      ) : product.quantity <= 5 ? (
+                        <div className="absolute top-3 right-3">
+                          <Badge variant="secondary" className="shadow-sm bg-yellow-500 hover:bg-yellow-600 text-white border-transparent">Low Stock</Badge>
+                        </div>
+                      ) : null}
+                    </div>
+                    
+                    <div className="p-5 flex flex-col flex-grow">
+                      <div className="mb-2">
+                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">{product.artist_name}</p>
+                        <h3 
+                          className="font-semibold text-foreground text-base line-clamp-1 cursor-pointer hover:text-primary transition-colors"
+                          onClick={() => {
+                            setSelectedProduct(product)
+                            setShowProductModal(true)
+                          }}
+                        >
+                          {product.product_name}
+                        </h3>
+                      </div>
+                      
+                      <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-grow">
+                        {product.description || product.product_description}
+                      </p>
+                      
+                      <div className="mt-auto flex items-center justify-between">
+                        <p className="font-bold text-lg text-foreground">
+                          ₱{product.price.toFixed(2)}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-                )
-              })}
-            </div>
-
-            {filteredProducts.length === 0 && (
-              <div className="text-center py-12">
-                <p className="font-poetsen text-dark-purple text-2xl">No products found</p>
+                  )
+                })}
               </div>
             )}
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 mt-10 mb-4">
-                <button
+              <div className="flex items-center justify-center gap-2 mt-12 mb-4">
+                <Button
+                  variant="outline"
                   onClick={() => { setCurrentPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
                   disabled={safePage <= 1}
-                  className="px-4 py-2 rounded-full font-outfit text-sm font-semibold transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed bg-white/60 text-dark-purple hover:bg-purple hover:text-white border border-purple/20"
                 >
-                  ← Prev
-                </button>
+                  Previous
+                </Button>
 
-                {getPageNumbers().map((page, idx) =>
-                  page === 'ellipsis' ? (
-                    <span key={`ellipsis-${idx}`} className="px-2 font-outfit text-dark-purple/50">…</span>
-                  ) : (
-                    <button
-                      key={page}
-                      onClick={() => { setCurrentPage(page); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-                      className={`w-10 h-10 rounded-full font-outfit text-sm font-semibold transition-all duration-200 ${
-                        safePage === page
-                          ? 'bg-purple text-white shadow-md shadow-purple/30'
-                          : 'bg-white/60 text-dark-purple hover:bg-purple/10 border border-purple/20'
-                      }`}
-                    >
-                      {page}
-                    </button>
-                  )
-                )}
+                <div className="hidden sm:flex gap-2">
+                  {getPageNumbers().map((page, idx) =>
+                    page === 'ellipsis' ? (
+                      <span key={`ellipsis-${idx}`} className="px-2 flex items-center text-muted-foreground">…</span>
+                    ) : (
+                      <Button
+                        key={page}
+                        variant={safePage === page ? 'primary' : 'outline'}
+                        className="w-10 h-10 p-0"
+                        onClick={() => { setCurrentPage(page); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+                      >
+                        {page}
+                      </Button>
+                    )
+                  )}
+                </div>
 
-                <button
+                <Button
+                  variant="outline"
                   onClick={() => { setCurrentPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
                   disabled={safePage >= totalPages}
-                  className="px-4 py-2 rounded-full font-outfit text-sm font-semibold transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed bg-white/60 text-dark-purple hover:bg-purple hover:text-white border border-purple/20"
                 >
-                  Next →
-                </button>
+                  Next
+                </Button>
               </div>
             )}
           </div>
         </div>
       </main>
 
+      <Footer />
+
       {/* Product Modal */}
-      <ProductModal
-        product={selectedProduct}
-        isOpen={showProductModal}
-        onClose={() => {
-          setShowProductModal(false)
-          setSelectedProduct(null)
-        }}
-      />
+      {showProductModal && selectedProduct && (
+        <ProductModal
+          product={selectedProduct}
+          isOpen={showProductModal}
+          onClose={() => {
+            setShowProductModal(false)
+            setSelectedProduct(null)
+          }}
+        />
+      )}
 
       {/* Scroll to Top Button */}
       {showScrollTop && (
-        <button
+        <Button
+          size="icon"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-8 left-8 bg-purple text-white p-4 rounded-full shadow-lg hover:bg-dark-purple transition-all duration-300 z-50 animate-fade-in"
+          className="fixed bottom-8 right-8 shadow-xl rounded-full z-40 animate-fade-in"
           aria-label="Scroll to top"
         >
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
           </svg>
-        </button>
+        </Button>
       )}
 
       {/* Login Prompt Modal */}
-      {showLoginPrompt && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] animate-fade-in">
-          <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4 shadow-xl">
-            <h2 className="font-lilita text-2xl text-dark-purple mb-4 text-center">
-              {loginPromptType === 'wishlist' ? 'Log in to Like Items' : 'Log in to Add to Cart'}
-            </h2>
-            <p className="text-gray-600 mb-6 text-center font-outfit">
-              {loginPromptType === 'wishlist'
-                ? 'You need to be logged in to like items and add them to your wishlist.'
-                : 'You need to be logged in to add items to your cart.'}
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowLoginPrompt(false)}
-                className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full font-lilita hover:bg-gray-50 transition-colors"
-              >
-                CANCEL
-              </button>
-              <button
-                onClick={() => navigate('/login')}
-                className="flex-1 px-6 py-3 bg-purple text-white rounded-full font-lilita hover:bg-dark-purple transition-colors"
-              >
-                LOG IN
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      </div>
+      <Modal 
+        isOpen={showLoginPrompt} 
+        onClose={() => setShowLoginPrompt(false)}
+        title={loginPromptType === 'wishlist' ? 'Log in to Like Items' : 'Log in to Add to Cart'}
+        description={loginPromptType === 'wishlist'
+          ? 'You need to be logged in to like items and add them to your wishlist.'
+          : 'You need to be logged in to add items to your cart.'}
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setShowLoginPrompt(false)}>Cancel</Button>
+            <Button onClick={() => navigate('/login')}>Log In</Button>
+          </>
+        }
+      >
+        <div className="py-2"></div>
+      </Modal>
     </div>
   )
 }

@@ -3,6 +3,9 @@ import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import api from '../services/api'
+import { Card, CardContent } from '../components/ui/Card'
+import { Input } from '../components/ui/Input'
+import { Button } from '../components/ui/Button'
 
 const ArtistApplication = () => {
   const { user } = useAuth()
@@ -108,250 +111,264 @@ const ArtistApplication = () => {
   }
 
   return (
-    <div className="bg-bg-color h-screen flex flex-col overflow-hidden font-outfit">
-      {/* Background decorations */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img src="/img/blubber.png" alt="" className="absolute top-20 right-0 w-1/4 opacity-80 animate-float" />
-        <img src="/img/bubber.png" alt="" className="absolute bottom-20 left-0 w-1/5 opacity-80 animate-float" style={{ animationDelay: '-2s' }} />
-      </div>
+    <div className="min-h-screen bg-background flex flex-col font-sans relative overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
+      <div className="absolute top-10 -left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse delay-700"></div>
 
-      <div className="relative z-10 px-4 md:px-10 lg:px-20">
-        <Navbar showSearch={true} />
-      </div>
+      <div className="relative z-10 flex flex-col h-full overflow-hidden flex-1">
+        <Navbar showSearch={false} hideWishlist={false} />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-2 relative z-10">
-        <div className="bg-white bg-opacity-90 rounded-3xl shadow-2xl p-4 md:p-6 w-full max-w-3xl">
-          <h1 className="font-lilita text-xl md:text-2xl text-purple text-center">Artist Application Form</h1>
-          <p className="text-center text-gray-600 mb-3 font-outfit text-xs">
-            Join our creative community and showcase your artwork!
-          </p>
-
-          {success ? (
-            <div className="text-center">
-              <div className="bg-green-100 text-green-800 px-3 py-2 rounded mb-3 text-sm">
-                Your application has been submitted! We will contact you soon.
-              </div>
-              <button
-                onClick={() => navigate('/dashboard')}
-                className="gradient-btn text-white font-outfit font-bold py-2 px-6 rounded-full hover:scale-105 transition"
-              >
-                Go to Dashboard
-              </button>
-            </div>
-          ) : (
-            <>
-              {error && (
-                <div className="bg-red-100 text-red-800 px-3 py-2 rounded mb-3 text-sm">
-                  {error}
+        <main className="flex-1 flex items-center justify-center px-4 py-8 md:py-12 relative z-10">
+          <div className="w-full max-w-3xl">
+            <Card className="shadow-2xl border-primary/10 bg-card/80 backdrop-blur-md overflow-hidden">
+              <CardContent className="p-8 md:p-12">
+                <div className="text-center mb-8">
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3 tracking-tight">Artist Application Form</h1>
+                  <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto">
+                    Join our creative community and showcase your artwork!
+                  </p>
                 </div>
-              )}
 
-              <form onSubmit={handleSubmit} className="space-y-3">
-                {/* Basic Information */}
-                <div>
-                  <h2 className="font-bold text-dark-purple mb-2 text-base border-b pb-1">Basic Information</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2">
-                    <div>
-                      <label htmlFor="email" className="block text-xs font-medium text-gray-700 mb-1">
-                        Email Address <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        id="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        readOnly={!!user?.email}
-                        className="border border-gray-300 rounded-md px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-purple"
-                      />
+                {success ? (
+                  <div className="text-center py-8">
+                    <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500">
+                      <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
                     </div>
-
-                    <div>
-                      <label htmlFor="full_name" className="block text-xs font-medium text-gray-700 mb-1">
-                        Full Name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="full_name"
-                        id="full_name"
-                        required
-                        value={formData.full_name}
-                        onChange={handleChange}
-                        maxLength={100}
-                        className="border border-gray-300 rounded-md px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-purple"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="artist_name" className="block text-xs font-medium text-gray-700 mb-1">
-                        Artist/Crafter Name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="artist_name"
-                        id="artist_name"
-                        required
-                        value={formData.artist_name}
-                        onChange={handleChange}
-                        maxLength={100}
-                        className="border border-gray-300 rounded-md px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-purple"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact_number" className="block text-xs font-medium text-gray-700 mb-1">
-                        Contact Number <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="contact_number"
-                        id="contact_number"
-                        required
-                        value={formData.contact_number}
-                        onChange={handleChange}
-                        placeholder="09XXXXXXXXX"
-                        maxLength={11}
-                        pattern="09\d{9}"
-                        title="Please enter a valid 11-digit phone number starting with 09"
-                        className="border border-gray-300 rounded-md px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-purple"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="mt-2">
-                    <label htmlFor="portfolio" className="block text-xs font-medium text-gray-700 mb-1">
-                      Portfolio/Social Media Link <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="url"
-                      name="portfolio"
-                      id="portfolio"
-                      required
-                      value={formData.portfolio}
-                      onChange={handleChange}
-                      placeholder="https://..."
-                      maxLength={500}
-                      pattern="https?://.+"
-                      title="Please enter a valid URL starting with http:// or https://"
-                      className="border border-gray-300 rounded-md px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-purple"
-                    />
-                    <p className="text-xs text-gray-500 mt-1">
-                      Please provide a Google Drive link or a link to any site that shows your portfolio.
+                    <h2 className="text-2xl font-bold text-foreground mb-4">Application Submitted!</h2>
+                    <p className="text-muted-foreground mb-8 max-w-md mx-auto">
+                      Thank you for applying. We will review your application and contact you soon.
                     </p>
+                    <Button onClick={() => navigate('/dashboard')} size="lg" className="px-8">
+                      Go to Dashboard
+                    </Button>
                   </div>
-                </div>
+                ) : (
+                  <>
+                    {error && (
+                      <div className="bg-destructive/10 border border-destructive/20 text-destructive px-4 py-3 rounded-lg mb-6 text-sm font-medium flex items-start gap-3">
+                        <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                        </svg>
+                        <span className="flex-1">{error}</span>
+                        <button onClick={() => setError('')} className="flex-shrink-0 ml-2 hover:opacity-70">×</button>
+                      </div>
+                    )}
 
-                {/* Product Information */}
-                <div>
-                  <h2 className="font-bold text-dark-purple mb-2 text-base border-b pb-1">Product Information</h2>
-                  <div>
-                    <label htmlFor="product_desc" className="block text-xs font-medium text-gray-700 mb-1">
-                      Product Descriptions <span className="text-red-500">*</span>
-                    </label>
-                    <textarea
-                      name="product_desc"
-                      id="product_desc"
-                      required
-                      value={formData.product_desc}
-                      onChange={handleChange}
-                      rows={2}
-                      maxLength={1000}
-                      className="border border-gray-300 rounded-md px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-purple"
-                      placeholder="Describe the products you plan to sell..."
-                    />
-                    <p className="text-xs text-gray-500 mt-1">
-                      {formData.product_desc.length}/1000 characters
-                    </p>
-                  </div>
-                </div>
+                    <form onSubmit={handleSubmit} className="space-y-8">
+                      {/* Basic Information */}
+                      <div className="space-y-5">
+                        <h2 className="text-xl font-semibold tracking-tight text-foreground border-b border-border pb-2">Basic Information</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                          <Input
+                            label="Email Address *"
+                            type="email"
+                            name="email"
+                            id="email"
+                            required
+                            value={formData.email}
+                            onChange={handleChange}
+                            readOnly={!!user?.email}
+                          />
 
-                {/* Terms & Conditions */}
-                <div>
-                  <h2 className="font-bold text-dark-purple mb-2 text-base border-b pb-1">Terms & Conditions</h2>
-                  <div className="flex items-center gap-2 mt-2 text-xs">
-                    <input
-                      type="checkbox"
-                      checked={agreedToTerms}
-                      onChange={(e) => setAgreedToTerms(e.target.checked)}
-                      required
-                      id="terms-checkbox"
-                      className="h-3 w-3 text-purple focus:ring-purple border-gray-300 rounded"
-                    />
-                    <label htmlFor="terms-checkbox" className="cursor-pointer">
-                      I have read and agree to the{' '}
-                      <button
-                        type="button"
-                        onClick={() => setShowTermsModal(true)}
-                        className="text-purple underline"
-                      >
-                        Terms & Conditions
-                      </button>{' '}
-                      <span className="text-red-500">*</span>
-                    </label>
-                  </div>
-                </div>
+                          <Input
+                            label="Full Name *"
+                            type="text"
+                            name="full_name"
+                            id="full_name"
+                            required
+                            value={formData.full_name}
+                            onChange={handleChange}
+                            maxLength={100}
+                          />
 
-                {/* Submit Button */}
-                <div className="text-center pt-2">
-                  <button
-                    type="submit"
-                    disabled={loading || !agreedToTerms}
-                    className="gradient-btn text-white font-lilita text-base py-2 px-8 rounded-full disabled:opacity-50 disabled:cursor-not-allowed transition hover:scale-105"
-                  >
-                    {loading ? 'Submitting...' : 'Submit Application'}
-                  </button>
-                </div>
-              </form>
-            </>
-          )}
-        </div>
-      </main>
+                          <Input
+                            label="Artist/Crafter Name *"
+                            type="text"
+                            name="artist_name"
+                            id="artist_name"
+                            required
+                            value={formData.artist_name}
+                            onChange={handleChange}
+                            maxLength={100}
+                          />
 
-      {/* Terms Modal */}
-      {showTermsModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-auto p-6 md:p-8 relative">
-            <h2 className="font-lilita text-2xl text-purple mb-4">Terms & Conditions</h2>
+                          <Input
+                            label="Contact Number *"
+                            type="tel"
+                            name="contact_number"
+                            id="contact_number"
+                            required
+                            value={formData.contact_number}
+                            onChange={handleChange}
+                            placeholder="09XXXXXXXXX"
+                            maxLength={11}
+                            pattern="09\d{9}"
+                            title="Please enter a valid 11-digit phone number starting with 09"
+                          />
+                        </div>
 
-            <div className="prose prose-sm max-h-80 overflow-y-auto pr-4 text-gray-700 space-y-2">
-              <p>Please read these terms and conditions carefully before submitting your application.</p>
-              <h3 className="font-bold">1. Eligibility</h3>
-              <p>Artists must be 18 years or older to apply. All submitted artwork must be the original, sole creation of the applicant.</p>
-              <h3 className="font-bold">2. Submissions</h3>
-              <p>All works must be submitted via a public portfolio link (e.g., Google Drive, Behance, personal website). Incomplete applications will not be considered.</p>
-              <h3 className="font-bold">3. Rights & Reproductions</h3>
-              <p>By submitting your application, you grant CR8 the non-exclusive right to display your submitted works on our website and social media for promotional purposes. Full credit will always be given to the artist.</p>
-              <h3 className="font-bold">4. Selection Process</h3>
-              <p>Our curation team will review all applications. The selection process is based on quality, originality, and alignment with the CR8 brand. We will contact successful applicants via email.</p>
-              <h3 className="font-bold">5. Agreement</h3>
-              <p>By checking the "I agree" box, you confirm that you have read, understood, and agree to be bound by these terms and conditions.</p>
-            </div>
+                        <div className="space-y-1.5">
+                          <Input
+                            label="Portfolio/Social Media Link *"
+                            type="url"
+                            name="portfolio"
+                            id="portfolio"
+                            required
+                            value={formData.portfolio}
+                            onChange={handleChange}
+                            placeholder="https://..."
+                            maxLength={500}
+                            pattern="https?://.+"
+                            title="Please enter a valid URL starting with http:// or https://"
+                          />
+                          <p className="text-xs text-muted-foreground ml-1">
+                            Please provide a Google Drive link or a link to any site that shows your portfolio.
+                          </p>
+                        </div>
+                      </div>
 
-            <div className="flex justify-end gap-4 mt-6 pt-4 border-t">
-              <button
-                onClick={() => setShowTermsModal(false)}
-                className="px-6 py-2 border border-purple text-purple rounded-full hover:bg-purple hover:text-white transition"
-              >
-                Close
-              </button>
-              <button
-                onClick={() => {
-                  setAgreedToTerms(true)
-                  setShowTermsModal(false)
-                }}
-                className="gradient-btn text-white px-6 py-2 rounded-full"
-              >
-                I Agree
-              </button>
-            </div>
+                      {/* Product Information */}
+                      <div className="space-y-5">
+                        <h2 className="text-xl font-semibold tracking-tight text-foreground border-b border-border pb-2">Product Information</h2>
+                        <div className="space-y-1.5">
+                          <label htmlFor="product_desc" className="block text-sm font-medium text-foreground">
+                            Product Descriptions <span className="text-destructive">*</span>
+                          </label>
+                          <textarea
+                            name="product_desc"
+                            id="product_desc"
+                            required
+                            value={formData.product_desc}
+                            onChange={handleChange}
+                            rows={4}
+                            maxLength={1000}
+                            className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-y min-h-[100px]"
+                            placeholder="Describe the products you plan to sell..."
+                          />
+                          <div className="flex justify-end">
+                            <p className="text-xs text-muted-foreground">
+                              {formData.product_desc.length}/1000 characters
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Terms & Conditions */}
+                      <div className="pt-4 border-t border-border">
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="checkbox"
+                            checked={agreedToTerms}
+                            onChange={(e) => setAgreedToTerms(e.target.checked)}
+                            required
+                            id="terms-checkbox"
+                            className="h-5 w-5 rounded border-input text-primary focus:ring-primary focus:ring-offset-background bg-transparent"
+                          />
+                          <label htmlFor="terms-checkbox" className="text-sm font-medium text-foreground cursor-pointer">
+                            I have read and agree to the{' '}
+                            <button
+                              type="button"
+                              onClick={() => setShowTermsModal(true)}
+                              className="text-primary hover:underline font-semibold"
+                            >
+                              Terms & Conditions
+                            </button>{' '}
+                            <span className="text-destructive">*</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      {/* Submit Button */}
+                      <div className="pt-6">
+                        <Button
+                          type="submit"
+                          size="lg"
+                          disabled={loading || !agreedToTerms}
+                          className="w-full h-14 text-lg font-bold shadow-md"
+                        >
+                          {loading ? (
+                            <span className="flex items-center justify-center gap-2">
+                              <span className="h-5 w-5 rounded-full border-2 border-primary-foreground border-t-transparent animate-spin"></span>
+                              Submitting...
+                            </span>
+                          ) : 'Submit Application'}
+                        </Button>
+                      </div>
+                    </form>
+                  </>
+                )}
+              </CardContent>
+            </Card>
           </div>
-        </div>
-      )}
+        </main>
 
-      <footer className="bg-dark-purple bg-opacity-10 py-4 mt-auto relative z-10">
-        <p className="text-center text-xs font-poetsen text-dark-purple">© 2025 CR8. All Rights Reserved.</p>
-      </footer>
+        {/* Terms Modal */}
+        {showTermsModal && (
+          <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <Card className="shadow-2xl border-primary/10 bg-card w-full max-w-2xl mx-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+              <div className="p-6 border-b border-border bg-muted/30 flex justify-between items-center">
+                <h2 className="text-2xl font-bold tracking-tight text-foreground">Terms & Conditions</h2>
+                <button onClick={() => setShowTermsModal(false)} className="text-muted-foreground hover:text-foreground transition-colors">
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+              </div>
+
+              <CardContent className="p-6">
+                <div className="prose prose-sm dark:prose-invert max-w-none max-h-96 overflow-y-auto pr-4 space-y-4">
+                  <p className="text-muted-foreground">Please read these terms and conditions carefully before submitting your application.</p>
+                  
+                  <div>
+                    <h3 className="font-bold text-foreground text-lg mb-1">1. Eligibility</h3>
+                    <p className="text-muted-foreground">Artists must be 18 years or older to apply. All submitted artwork must be the original, sole creation of the applicant.</p>
+                  </div>
+                  
+                  <div>
+                    <h3 className="font-bold text-foreground text-lg mb-1">2. Submissions</h3>
+                    <p className="text-muted-foreground">All works must be submitted via a public portfolio link (e.g., Google Drive, Behance, personal website). Incomplete applications will not be considered.</p>
+                  </div>
+                  
+                  <div>
+                    <h3 className="font-bold text-foreground text-lg mb-1">3. Rights & Reproductions</h3>
+                    <p className="text-muted-foreground">By submitting your application, you grant CR8 the non-exclusive right to display your submitted works on our website and social media for promotional purposes. Full credit will always be given to the artist.</p>
+                  </div>
+                  
+                  <div>
+                    <h3 className="font-bold text-foreground text-lg mb-1">4. Selection Process</h3>
+                    <p className="text-muted-foreground">Our curation team will review all applications. The selection process is based on quality, originality, and alignment with the CR8 brand. We will contact successful applicants via email.</p>
+                  </div>
+                  
+                  <div>
+                    <h3 className="font-bold text-foreground text-lg mb-1">5. Agreement</h3>
+                    <p className="text-muted-foreground">By checking the "I agree" box, you confirm that you have read, understood, and agree to be bound by these terms and conditions.</p>
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-border">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setShowTermsModal(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      setAgreedToTerms(true)
+                      setShowTermsModal(false)
+                    }}
+                  >
+                    I Agree
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

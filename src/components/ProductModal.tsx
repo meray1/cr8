@@ -4,6 +4,9 @@ import { Product, ProductVariant } from '../types'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { formatImageUrl } from '../utils/image'
+import { Button } from './ui/Button'
+import { Badge } from './ui/Badge'
+import { Modal } from './ui/Modal'
 
 interface ProductModalProps {
   product: Product | null
@@ -100,223 +103,230 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
   }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50" onClick={onClose}>
-      <div className="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto relative" onClick={(e) => e.stopPropagation()}>
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 z-10"
+    <>
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" onClick={onClose}>
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity" aria-hidden="true" />
+        
+        <div 
+          className="relative z-50 w-full max-w-5xl max-h-[90vh] bg-card rounded-xl shadow-2xl overflow-y-auto animate-slide-up border" 
+          onClick={(e) => e.stopPropagation()}
         >
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 z-10 p-2 bg-background/50 hover:bg-background/80 backdrop-blur"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-foreground">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
 
-        <div className="p-6">
-          <div className="flex flex-col md:flex-row gap-8">
-            <div className="md:w-1/2">
-              <img
-                src={selectedImage}
-                alt={product.product_name}
-                className="w-full h-auto object-cover rounded-lg shadow-lg"
-                onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
-              />
-            </div>
-
-            <div className="md:w-1/2 flex flex-col">
-              <h2 className="text-3xl font-lilita text-dark-purple">{product.product_name}</h2>
-              <p className="text-sm text-gray-600 font-outfit mt-2">By {product.artist_name}</p>
-              
-              <div className="mt-4">
-                <p className="text-3xl font-bold text-purple font-poetsen">₱{currentVariant.price.toFixed(2)}</p>
-                {currentVariant.quantity > 0 ? (
-                  <p className="text-sm text-green-600 mt-1">{currentVariant.quantity} in stock</p>
-                ) : (
-                  <p className="text-sm text-red-600 mt-1">Out of stock</p>
-                )}
+          <div className="p-0 sm:p-8">
+            <div className="flex flex-col md:flex-row gap-8">
+              {/* Product Image */}
+              <div className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-auto bg-secondary rounded-t-xl sm:rounded-xl overflow-hidden relative border shadow-sm">
+                <img
+                  src={selectedImage}
+                  alt={product.product_name}
+                  className="w-full h-full object-cover absolute inset-0"
+                  onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
+                />
               </div>
 
-              {hasVariants && (
-                <div className="mt-6">
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <p className="text-sm font-bold text-gray-700">Select Variant:</p>
-                    <p className="text-sm font-semibold text-purple">{currentVariant.name}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {product.variants?.map((variant) => (
-                      <button
-                        key={variant.id}
-                        onClick={() => handleVariantSelect(variant)}
-                        className={`p-1 border-2 rounded-md transition ${
-                          selectedVariant?.id === variant.id ? 'border-purple' : 'border-transparent hover:border-gray-300'
-                        }`}
-                        title={variant.name}
-                      >
-                        <img
-                          src={formatImageUrl(variant.image || product.image)}
-                          alt={variant.name}
-                          className="w-16 h-16 object-cover rounded-sm"
-                          onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
-                        />
-                      </button>
-                    ))}
+              {/* Product Info */}
+              <div className="w-full md:w-1/2 flex flex-col p-6 sm:p-0">
+                <div className="mb-2">
+                  <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-1">{product.artist_name}</p>
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">{product.product_name}</h2>
+                </div>
+                
+                <div className="mt-4 flex items-end gap-3 flex-wrap">
+                  <p className="text-3xl sm:text-4xl font-bold text-foreground">₱{currentVariant.price.toFixed(2)}</p>
+                  <div className="mb-1">
+                    {currentVariant.quantity > 0 ? (
+                      <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-200">In Stock: {currentVariant.quantity}</Badge>
+                    ) : (
+                      <Badge variant="destructive">Out of Stock</Badge>
+                    )}
                   </div>
                 </div>
-              )}
 
-              <div className="mt-6">
-                <p className="text-gray-700 font-outfit">{product.description || product.product_description}</p>
-              </div>
-
-              {currentVariant.quantity > 0 && (
-                <div className="mt-6">
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Quantity</label>
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={decreaseQuantity}
-                      className="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center"
-                      disabled={quantity <= 1}
-                    >
-                      -
-                    </button>
-                    <span className="text-lg font-semibold w-12 text-center">{quantity}</span>
-                    <button
-                      onClick={increaseQuantity}
-                      className="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center"
-                      disabled={quantity >= currentVariant.quantity}
-                    >
-                      +
-                    </button>
-                  </div>
+                <div className="mt-6 border-y py-6">
+                  <p className="text-muted-foreground leading-relaxed text-base sm:text-lg">
+                    {product.description || product.product_description}
+                  </p>
                 </div>
-              )}
 
-              <div className="mt-8 flex gap-3">
-                {currentVariant.quantity > 0 ? (
-                  <button
-                    onClick={handleAddToCart}
-                    className="flex-1 bg-purple hover:bg-dark-purple text-white py-3 px-6 rounded-full font-lilita text-lg transition"
-                  >
-                    Add to Cart
-                  </button>
-                ) : (
-                  <button
-                    disabled
-                    className="flex-1 bg-gray-400 text-white py-3 px-6 rounded-full font-lilita text-lg cursor-not-allowed"
-                  >
-                    Out of Stock
-                  </button>
-                )}
-                <button
-                  onClick={handleAddToWishlist}
-                  className={`p-3 border-2 rounded-full transition flex-shrink-0 flex items-center justify-center ${
-                    wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id))
-                      ? 'bg-purple text-white border-purple'
-                      : 'border-purple hover:bg-purple hover:text-white text-purple'
-                  }`}
-                  title={wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'In Wishlist' : 'Add to Wishlist'}
-                >
-                  <svg 
-                    className="h-6 w-6" 
-                    fill={wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'currentColor' : 'none'}
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Reviews Section */}
-          {product.reviews && product.reviews.length > 0 && (
-            <div className="mt-8 border-t pt-6">
-              <h3 className="text-2xl font-lilita text-dark-purple mb-4">Customer Reviews ({product.review_count || 0})</h3>
-              
-              {product.average_rating && Number(product.average_rating) > 0 && (
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="flex">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <svg
-                        key={star}
-                        className={`h-5 w-5 ${
-                          star <= Math.round(Number(product.average_rating) || 0) ? 'text-yellow-400' : 'text-gray-300'
-                        }`}
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span className="text-lg font-semibold text-gray-700">{Number(product.average_rating).toFixed(1)} out of 5</span>
-                </div>
-              )}
-
-              <div className="space-y-4 max-h-96 overflow-y-auto">
-                {product.reviews.map((review) => (
-                  <div key={review.id} className="bg-gray-50 p-4 rounded-lg">
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="font-semibold text-gray-800">{review.user_name}</span>
-                          <span className="text-sm text-gray-500">{review.created_at}</span>
-                        </div>
-                        <div className="flex mb-2">
-                          {[1, 2, 3, 4, 5].map((star) => (
-                            <svg
-                              key={star}
-                              className={`h-4 w-4 ${
-                                star <= review.rating ? 'text-yellow-400' : 'text-gray-300'
-                              }`}
-                              fill="currentColor"
-                              viewBox="0 0 20 20"
-                            >
-                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                            </svg>
-                          ))}
-                        </div>
-                        <p className="text-gray-700">{review.comments}</p>
-                      </div>
+                {hasVariants && (
+                  <div className="mt-6">
+                    <div className="flex items-baseline gap-2 mb-3">
+                      <p className="text-sm font-semibold text-foreground">Select Variant:</p>
+                      <p className="text-sm font-medium text-muted-foreground">{currentVariant.name}</p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {product.variants?.map((variant) => (
+                        <button
+                          key={variant.id}
+                          onClick={() => handleVariantSelect(variant)}
+                          className={`relative p-1 rounded-lg transition-all duration-200 border-2 ${
+                            selectedVariant?.id === variant.id 
+                              ? 'border-primary shadow-sm scale-105' 
+                              : 'border-transparent hover:border-border scale-100 opacity-80 hover:opacity-100'
+                          }`}
+                          title={variant.name}
+                        >
+                          <img
+                            src={formatImageUrl(variant.image || product.image)}
+                            alt={variant.name}
+                            className="w-16 h-16 object-cover rounded-md"
+                            onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
+                          />
+                        </button>
+                      ))}
                     </div>
                   </div>
-                ))}
+                )}
+
+                {currentVariant.quantity > 0 && (
+                  <div className="mt-8">
+                    <label className="block text-sm font-semibold text-foreground mb-3">Quantity</label>
+                    <div className="flex items-center gap-1 bg-secondary rounded-lg w-fit border shadow-sm">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={decreaseQuantity}
+                        disabled={quantity <= 1}
+                        className="h-12 w-12 rounded-lg"
+                      >
+                        -
+                      </Button>
+                      <span className="text-lg font-semibold w-12 text-center text-foreground">{quantity}</span>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={increaseQuantity}
+                        disabled={quantity >= currentVariant.quantity}
+                        className="h-12 w-12 rounded-lg"
+                      >
+                        +
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-8 flex gap-3 pb-6 sm:pb-0">
+                  <Button
+                    size="lg"
+                    onClick={handleAddToCart}
+                    disabled={currentVariant.quantity <= 0}
+                    className="flex-1 h-14 text-lg rounded-xl shadow-md"
+                  >
+                    {currentVariant.quantity > 0 ? 'Add to Cart' : 'Out of Stock'}
+                  </Button>
+                  
+                  <Button
+                    variant={wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'primary' : 'outline'}
+                    size="icon"
+                    onClick={handleAddToWishlist}
+                    className={`h-14 w-14 rounded-xl shadow-sm ${wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'bg-destructive hover:bg-destructive/90 text-destructive-foreground border-transparent' : ''}`}
+                    title={wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'In Wishlist' : 'Add to Wishlist'}
+                  >
+                    <svg 
+                      className={`h-6 w-6 ${wishlist && wishlist.some(item => Number(item.product_id) === Number(product.id)) ? 'fill-current' : ''}`} 
+                      fill="none" 
+                      viewBox="0 0 24 24" 
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </Button>
+                </div>
               </div>
             </div>
-          )}
+
+            {/* Reviews Section */}
+            {product.reviews && product.reviews.length > 0 && (
+              <div className="mt-12 pt-10 border-t mx-6 sm:mx-0 pb-8 sm:pb-0">
+                <h3 className="text-2xl font-bold text-foreground mb-6">Customer Reviews ({product.review_count || 0})</h3>
+                
+                {product.average_rating && Number(product.average_rating) > 0 && (
+                  <div className="flex items-center gap-3 mb-8 bg-secondary/50 p-4 rounded-xl inline-flex border">
+                    <div className="flex">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <svg
+                          key={star}
+                          className={`h-6 w-6 ${
+                            star <= Math.round(Number(product.average_rating) || 0) ? 'text-yellow-400' : 'text-gray-300'
+                          }`}
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <span className="text-lg font-semibold text-foreground">{Number(product.average_rating).toFixed(1)} out of 5</span>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[500px] overflow-y-auto pr-2">
+                  {product.reviews.map((review) => (
+                    <div key={review.id} className="bg-card border p-5 rounded-xl shadow-sm">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className="h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center text-primary font-semibold text-sm">
+                              {review.user_name.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                              <p className="font-semibold text-foreground text-sm leading-none">{review.user_name}</p>
+                              <p className="text-xs text-muted-foreground mt-1">{review.created_at}</p>
+                            </div>
+                          </div>
+                          <div className="flex mb-3">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <svg
+                                key={star}
+                                className={`h-4 w-4 ${
+                                  star <= review.rating ? 'text-yellow-400' : 'text-gray-200'
+                                }`}
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                              >
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                              </svg>
+                            ))}
+                          </div>
+                          <p className="text-muted-foreground text-sm leading-relaxed">{review.comments}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Login Prompt Modal */}
-      {showLoginPrompt && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[70] animate-fade-in">
-          <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4 shadow-xl">
-            <h2 className="font-lilita text-2xl text-dark-purple mb-4 text-center">
-              {loginPromptType === 'wishlist' ? 'Log in to Like Items' : 'Log in to Add to Cart'}
-            </h2>
-            <p className="text-gray-600 mb-6 text-center font-outfit">
-              {loginPromptType === 'wishlist'
-                ? 'You need to be logged in to like items and add them to your wishlist.'
-                : 'You need to be logged in to add items to your cart.'}
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowLoginPrompt(false)}
-                className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full font-lilita hover:bg-gray-50 transition-colors"
-              >
-                CANCEL
-              </button>
-              <button
-                onClick={() => { setShowLoginPrompt(false); onClose(); navigate('/login') }}
-                className="flex-1 px-6 py-3 bg-purple text-white rounded-full font-lilita hover:bg-dark-purple transition-colors"
-              >
-                LOG IN
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      <Modal 
+        isOpen={showLoginPrompt} 
+        onClose={() => setShowLoginPrompt(false)}
+        title={loginPromptType === 'wishlist' ? 'Log in to Like Items' : 'Log in to Add to Cart'}
+        description={loginPromptType === 'wishlist'
+          ? 'You need to be logged in to like items and add them to your wishlist.'
+          : 'You need to be logged in to add items to your cart.'}
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setShowLoginPrompt(false)}>Cancel</Button>
+            <Button onClick={() => { setShowLoginPrompt(false); onClose(); navigate('/login') }}>Log In</Button>
+          </>
+        }
+      >
+        <div className="py-2"></div>
+      </Modal>
+    </>
   )
 }
 

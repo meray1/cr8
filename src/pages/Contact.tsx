@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import Navbar from '../components/Navbar'
 import api from '../services/api'
+import { Card, CardContent } from '../components/ui/Card'
+import { Input } from '../components/ui/Input'
+import { Button } from '../components/ui/Button'
 
 const Contact = () => {
   const { user } = useAuth()
@@ -51,178 +54,135 @@ const Contact = () => {
   }
 
   return (
-    <div className="bg-bg-color min-h-screen relative flex flex-col overflow-x-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 -right-12 w-1/4 hidden lg:block animate-float">
-          <img
-            src="/img/bubber.png"
-            alt="Decoration"
-            className="w-full opacity-20 -scale-x-100"
-          />
-        </div>
-        <div className="absolute bottom-0 -left-12 w-1/4 hidden lg:block animate-float">
-          <img
-            src="/img/blubber.png"
-            alt="Decoration"
-            className="w-full opacity-20 -scale-x-100"
-          />
-        </div>
-        <div className="absolute top-1/3 -left-16 w-1/5 hidden lg:block animate-float" style={{ animationDelay: '-2s' }}>
-          <img
-            src="/img/bubber.png"
-            alt="Decoration"
-            className="w-full opacity-15"
-          />
-        </div>
-        <div className="absolute bottom-1/4 -right-16 w-1/5 hidden lg:block animate-float" style={{ animationDelay: '-3s' }}>
-          <img
-            src="/img/blubber.png"
-            alt="Decoration"
-            className="w-full opacity-15"
-          />
-        </div>
+    <div className="min-h-screen bg-background flex flex-col font-sans relative overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
+      <div className="absolute top-10 -left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse delay-700"></div>
 
-        {/* Cute Animal Images */}
-        <div className="absolute top-16 left-6 md:left-24 w-24 md:w-36 animate-float opacity-70 hidden sm:block" style={{ animationDuration: '7s' }}>
-          <img src="/img/squirrel.png" alt="Squirrel" className="w-full drop-shadow-md" />
-        </div>
-        <div className="absolute top-24 right-6 md:right-24 w-28 md:w-40 animate-float opacity-70 hidden sm:block" style={{ animationDuration: '8s', animationDelay: '-1s' }}>
-          <img src="/img/dino.png" alt="Dino" className="w-full drop-shadow-md" />
-        </div>
-        <div className="absolute bottom-16 left-8 md:left-32 w-28 md:w-36 animate-float opacity-70 hidden sm:block" style={{ animationDuration: '6.5s', animationDelay: '-2s' }}>
-          <img src="/img/hamster.png" alt="Hamster" className="w-full drop-shadow-md" />
-        </div>
-        <div className="absolute bottom-24 right-8 md:right-32 w-28 md:w-36 animate-float opacity-70 hidden sm:block" style={{ animationDuration: '7.5s', animationDelay: '-3s' }}>
-          <img src="/img/frog.png" alt="Frog" className="w-full drop-shadow-md" />
-        </div>
-      </div>
+      <div className="relative z-10 flex flex-col h-full overflow-hidden flex-1">
+        <Navbar showSearch={false} hideWishlist={false} />
 
-      <div className="relative z-10 px-4 md:px-10 lg:px-20 mx-auto w-full">
-        <Navbar />
-      </div>
+        <main className="flex-1 flex items-center justify-center px-4 py-8 md:py-12 relative z-10">
+          <div className="w-full max-w-2xl">
+            <Card className="shadow-2xl border-primary/10 bg-card/80 backdrop-blur-md overflow-hidden">
+              <CardContent className="p-8 md:p-12">
+                <div className="text-center mb-8">
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3 tracking-tight">Contact Us</h1>
+                  <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto">
+                    We'd love to hear from you! Fill out the form below and our team will get back to you within 24 hours.
+                  </p>
+                </div>
 
-      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-4 md:py-6">
-        <div className="max-w-3xl w-full auth-card p-6 md:p-8">
-          <h2 className="font-poetsen text-darkest-purple text-3xl md:text-4xl text-center mb-1">
-            Contact Us
-          </h2>
-          <p className="font-outfit text-dark-purple text-center text-xs md:text-sm mb-5">
-            We'd love to hear from you! Fill out the form below and our team will get back to you within 24 hours.
-          </p>
+                {success && (
+                  <div className="bg-green-500/10 border border-green-500/20 text-green-600 px-4 py-3 rounded-lg mb-6 text-sm font-medium flex items-center gap-3">
+                    <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                    <span>Message sent successfully! We'll get back to you soon.</span>
+                  </div>
+                )}
 
-          {success && (
-            <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-2.5 rounded-lg mb-4 text-sm font-outfit flex items-center gap-2">
-              <svg className="w-5 h-5 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-              <span>Message sent successfully! We'll get back to you soon.</span>
-            </div>
-          )}
+                {error && (
+                  <div className="bg-destructive/10 border border-destructive/20 text-destructive px-4 py-3 rounded-lg mb-6 text-sm font-medium flex items-start gap-3">
+                    <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                    </svg>
+                    <span className="flex-1">{error}</span>
+                    <button onClick={() => setError('')} className="flex-shrink-0 ml-2 hover:opacity-70">×</button>
+                  </div>
+                )}
 
-          {error && (
-            <div className="error-banner mb-4">
-              <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-              </svg>
-              <span className="flex-1">{error}</span>
-              <button onClick={() => setError('')} className="flex-shrink-0 ml-2 hover:opacity-70">×</button>
-            </div>
-          )}
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <Input
+                      label="Name"
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      disabled={loading}
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Enter your name"
+                    />
 
-          <form onSubmit={handleSubmit} className="space-y-3.5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              <div>
-                <label htmlFor="name" className="block font-outfit text-dark-purple text-sm font-semibold mb-1">
-                  Name
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  disabled={loading}
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="input-field py-2 text-sm"
-                  placeholder="Enter your name"
-                />
-              </div>
+                    <Input
+                      label="Email"
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      disabled={loading}
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Enter your email address"
+                    />
+                  </div>
 
-              <div>
-                <label htmlFor="email" className="block font-outfit text-dark-purple text-sm font-semibold mb-1">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  disabled={loading}
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="input-field py-2 text-sm"
-                  placeholder="Enter your email address"
-                />
-              </div>
-            </div>
+                  <Input
+                    label="Subject"
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    required
+                    disabled={loading}
+                    value={formData.subject}
+                    onChange={handleChange}
+                    placeholder="What is this regarding?"
+                  />
 
-            <div>
-              <label htmlFor="subject" className="block font-outfit text-dark-purple text-sm font-semibold mb-1">
-                Subject
-              </label>
-              <input
-                id="subject"
-                name="subject"
-                type="text"
-                required
-                disabled={loading}
-                value={formData.subject}
-                onChange={handleChange}
-                className="input-field py-2 text-sm"
-                placeholder="What is this regarding?"
-              />
-            </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="message" className="block text-sm font-medium text-foreground">
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      disabled={loading}
+                      rows={4}
+                      value={formData.message}
+                      onChange={handleChange}
+                      className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 transition-colors resize-y min-h-[100px]"
+                      placeholder="Type your message here..."
+                    />
+                  </div>
 
-            <div>
-              <label htmlFor="message" className="block font-outfit text-dark-purple text-sm font-semibold mb-1">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                disabled={loading}
-                rows={3}
-                value={formData.message}
-                onChange={handleChange}
-                className="input-field py-2 text-sm"
-                placeholder="Type your message here..."
-              />
-            </div>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={loading}
+                    className="w-full h-12 text-base font-semibold shadow-md mt-4"
+                  >
+                    {loading ? (
+                      <span className="flex items-center justify-center gap-2">
+                        <span className="h-4 w-4 rounded-full border-2 border-primary-foreground border-t-transparent animate-spin"></span>
+                        Sending...
+                      </span>
+                    ) : 'Send Message'}
+                  </Button>
+                </form>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full gradient-btn text-white font-outfit font-bold py-2.5 px-6 rounded-full hover:scale-105 transition duration-300 ease-in-out disabled:opacity-50 mt-1 text-sm md:text-base"
-            >
-              {loading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <span className="btn-spinner"></span>
-                  Sending...
-                </span>
-              ) : 'Send Message'}
-            </button>
-          </form>
-
-          <div className="mt-5 pt-3.5 border-t border-purple/20 text-center font-outfit text-dark-purple">
-            <h3 className="font-poetsen text-base md:text-lg mb-2">Other Ways to Reach Us</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs md:text-sm">
-              <p><strong>Email:</strong> support@cr8.com</p>
-              <p><strong>Instagram:</strong> <a href="https://www.instagram.com/cr8.ceb/?hl=en" target="_blank" rel="noopener noreferrer" className="text-purple hover:underline font-semibold">@cr8.ceb</a></p>
-              <p><strong>Location:</strong> Cebu, Philippines</p>
-            </div>
+                <div className="mt-10 pt-8 border-t border-border text-center">
+                  <h3 className="text-lg font-semibold text-foreground mb-4 tracking-tight">Other Ways to Reach Us</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-muted-foreground">
+                    <p className="flex flex-col items-center gap-1">
+                      <span className="font-medium text-foreground">Email</span>
+                      <a href="mailto:support@cr8.com" className="hover:text-primary transition-colors">support@cr8.com</a>
+                    </p>
+                    <p className="flex flex-col items-center gap-1">
+                      <span className="font-medium text-foreground">Instagram</span>
+                      <a href="https://www.instagram.com/cr8.ceb/?hl=en" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">@cr8.ceb</a>
+                    </p>
+                    <p className="flex flex-col items-center gap-1">
+                      <span className="font-medium text-foreground">Location</span>
+                      <span>Cebu, Philippines</span>
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   )
 }

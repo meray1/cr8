@@ -6,7 +6,7 @@ export interface User {
   last_name: string;
   address?: string;
   phone?: string;
-  role: 'user' | 'artist';
+  role: 'user' | 'artist' | 'admin';
   artist_id?: number;
   artist_name?: string;
   artist_status?: 'pending' | 'active' | 'inactive';
@@ -62,6 +62,7 @@ export interface CartItem {
   image?: string;
   artist_name: string;
   stock: number;
+  variant_name?: string;
 }
 
 export interface WishlistItem {

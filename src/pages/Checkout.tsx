@@ -4,6 +4,9 @@ import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import Navbar from '../components/Navbar'
 import Receipt from '../components/Receipt'
+import { Card, CardContent } from '../components/ui/Card'
+import { Input } from '../components/ui/Input'
+import { Button } from '../components/ui/Button'
 
 interface Location {
   code: string
@@ -236,276 +239,283 @@ const Checkout = () => {
   }
 
   return (
-    <div className="bg-bg-color min-h-screen relative overflow-x-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
-          src="/img/blubber.png"
-          alt="Decoration"
-          className="absolute top-40 left-0 w-1/6 opacity-40 animate-float hidden lg:block"
-        />
-        <img
-          src="/img/bubber.png"
-          alt="Decoration"
-          className="absolute top-[600px] right-0 w-1/6 opacity-30 animate-float hidden lg:block"
-        />
-      </div>
+    <div className="min-h-screen bg-background flex flex-col font-sans relative overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
+      <div className="absolute top-10 -left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse delay-700"></div>
 
-      <div className="relative z-10">
-        <div className="px-4 md:px-10 lg:px-20 mx-auto">
-          <Navbar showSearch={true} />
-        </div>
-      <main className="px-4 md:px-10 lg:px-20 mx-auto py-12">
-        <h1 className="font-poetsen text-darkest-purple text-4xl text-center mb-8">Checkout</h1>
+      <div className="relative z-10 flex flex-col h-full overflow-hidden flex-1">
+        <Navbar showSearch={false} hideWishlist={false} />
+
+      <main className="container mx-auto px-4 md:px-8 py-8 flex-1 flex flex-col">
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-8 tracking-tight text-center">Checkout</h1>
         {cart.length === 0 ? (
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white bg-opacity-50 rounded-xl p-8">
-              <p className="text-center text-gray-600">Your cart is empty</p>
-            </div>
+          <div className="max-w-4xl mx-auto w-full">
+            <Card className="shadow-lg border-primary/10 bg-card/80 backdrop-blur-md">
+              <CardContent className="p-12 text-center">
+                <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4 text-muted-foreground">
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-medium text-foreground mb-2">Your cart is empty</h3>
+                <p className="text-muted-foreground mb-6">Looks like you haven't added any items yet.</p>
+                <Button onClick={() => navigate('/shop')}>Go to Shop</Button>
+              </CardContent>
+            </Card>
           </div>
         ) : (
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="max-w-7xl mx-auto w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Left: Order Summary */}
-              <div className="bg-white bg-opacity-50 rounded-xl p-6 lg:p-8 h-fit lg:sticky lg:top-6">
-                <h2 className="font-lilita text-dark-purple text-2xl mb-4">Order Summary</h2>
-                <div className="space-y-4 mb-6 max-h-96 overflow-y-auto">
-                  {cart.map(item => (
-                    <div key={item.id} className="flex gap-3 items-center bg-white p-3 rounded-lg">
-                      <img 
-                        src={`https://cr8appdev.dcism.org/${item.image || item.image_url}`} 
-                        alt={item.product_name} 
-                        className="w-16 h-16 object-cover rounded"
-                        onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
-                      />
-                      <div className="flex-1 min-w-0">
-                        <p className="font-outfit font-bold text-sm truncate">{item.product_name}</p>
-                        <p className="text-xs text-gray-600">Qty: {item.quantity}</p>
-                        <p className="text-xs text-gray-600">₱{item.price.toFixed(2)} each</p>
-                      </div>
-                      <p className="font-bold text-sm">₱{(item.price * item.quantity).toFixed(2)}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="border-t pt-4">
-                  <div className="flex justify-between items-center text-xl font-bold">
-                    <span>Total:</span>
-                    <span>₱{total.toFixed(2)}</span>
+              <div className="h-fit lg:sticky lg:top-24">
+                <Card className="shadow-lg border-primary/10 bg-card/80 backdrop-blur-md overflow-hidden flex flex-col max-h-[calc(100vh-8rem)]">
+                  <div className="p-6 border-b border-border bg-muted/30">
+                    <h2 className="text-xl font-bold tracking-tight">Order Summary</h2>
                   </div>
-                </div>
+                  <CardContent className="p-0 flex-1 overflow-auto">
+                    <div className="divide-y divide-border">
+                      {cart.map(item => (
+                        <div key={item.id} className="flex gap-4 p-4 sm:p-6 hover:bg-muted/30 transition-colors">
+                          <div className="relative w-20 h-20 bg-secondary/20 rounded-md overflow-hidden flex-shrink-0 border border-border">
+                            <img 
+                              src={`https://cr8appdev.dcism.org/${item.image || item.image_url}`} 
+                              alt={item.product_name} 
+                              className="absolute inset-0 w-full h-full object-cover"
+                              onError={(e) => { (e.target as HTMLImageElement).src = '/img/avatar-placeholder.png'; }}
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0 flex flex-col">
+                            <div className="flex justify-between gap-2 items-start">
+                              <h3 className="font-semibold text-foreground line-clamp-2">{item.product_name}</h3>
+                              <p className="font-bold whitespace-nowrap">₱{(item.price * item.quantity).toFixed(2)}</p>
+                            </div>
+                            <div className="mt-auto flex justify-between items-end text-sm text-muted-foreground">
+                              <span>Qty: {item.quantity}</span>
+                              <span>₱{item.price.toFixed(2)} each</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                  <div className="p-6 border-t border-border bg-muted/30">
+                    <div className="flex justify-between items-center text-xl font-bold text-foreground">
+                      <span>Total</span>
+                      <span>₱{total.toFixed(2)}</span>
+                    </div>
+                  </div>
+                </Card>
               </div>
 
               {/* Right: Shipping Form */}
-              <div className="bg-white bg-opacity-50 rounded-xl p-6 lg:p-8">
-                <h2 className="font-lilita text-dark-purple text-2xl mb-4">Customer Information</h2>
-                <form onSubmit={handlePlaceOrder} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">First Name *</label>
-                      <input
-                        type="text"
-                        name="firstName"
-                        value={formData.firstName}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">Last Name *</label>
-                      <input
-                        type="text"
-                        name="lastName"
-                        value={formData.lastName}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">Email *</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">Phone *</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        required
-                        maxLength={11}
-                        pattern="09\d{9}"
-                        title="Please enter a valid 11-digit phone number starting with 09"
-                        placeholder="09XXXXXXXXX"
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      />
-                    </div>
-                  </div>
-
-                  <h3 className="font-lilita text-dark-purple text-xl mt-6">Shipping Address</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">Region *</label>
-                      <select
-                        name="region"
-                        value={formData.region}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      >
-                        <option value="">Select Region</option>
-                        {regions.map(r => (
-                          <option key={r.code} value={r.code}>{r.name}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">Province *</label>
-                      <select
-                        name="province"
-                        value={formData.province}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      >
-                        <option value="">Select Province</option>
-                        {provinces.map(p => (
-                          <option key={p.code} value={p.code}>{p.name}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">City *</label>
-                      <select
-                        name="city"
-                        value={formData.city}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      >
-                        <option value="">Select City</option>
-                        {cities.map(c => (
-                          <option key={c.code} value={c.code}>{c.name}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block font-outfit text-sm font-bold mb-2">Barangay *</label>
-                      <select
-                        name="barangay"
-                        value={formData.barangay}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                      >
-                        <option value="">Select Barangay</option>
-                        {barangays.map(b => (
-                          <option key={b.code} value={b.code}>{b.name}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-outfit text-sm font-bold mb-2">Street Address *</label>
-                    <input
-                      type="text"
-                      name="streetAddress"
-                      value={formData.streetAddress}
-                      onChange={handleInputChange}
-                      required
-                      placeholder="Building, House No."
-                      className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-outfit text-sm font-bold mb-2">Postal Code *</label>
-                    <input
-                      type="text"
-                      name="postalCode"
-                      value={formData.postalCode}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-2 rounded-lg border-2 border-dark-purple focus:outline-none focus:ring-2 focus:ring-light-purple"
-                    />
-                  </div>
-
-                  <h3 className="font-lilita text-dark-purple text-xl mt-6">Payment Method</h3>
-                  <div className="space-y-2">
-                    <label className="flex items-center p-3 border-2 rounded-lg cursor-pointer hover:bg-purple hover:bg-opacity-10 has-[:checked]:border-purple has-[:checked]:bg-purple has-[:checked]:bg-opacity-10">
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        value="gcash"
-                        onChange={handleInputChange}
-                        required
-                        className="mr-3"
-                      />
-                      <span className="font-outfit">GCash</span>
-                    </label>
-                    <label className="flex items-center p-3 border-2 rounded-lg cursor-pointer hover:bg-purple hover:bg-opacity-10 has-[:checked]:border-purple has-[:checked]:bg-purple has-[:checked]:bg-opacity-10">
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        value="bank"
-                        onChange={handleInputChange}
-                        className="mr-3"
-                      />
-                      <span className="font-outfit">Bank Transfer</span>
-                    </label>
-                    <label className="flex items-center p-3 border-2 rounded-lg cursor-pointer hover:bg-purple hover:bg-opacity-10 has-[:checked]:border-purple has-[:checked]:bg-purple has-[:checked]:bg-opacity-10">
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        value="maya"
-                        onChange={handleInputChange}
-                        className="mr-3"
-                      />
-                      <span className="font-outfit">Maya</span>
-                    </label>
-                  </div>
-
-                  {showQR && (
-                    <div className="border-t pt-4 space-y-4">
-                      <h3 className="font-lilita text-dark-purple text-lg">Complete Payment</h3>
-                      <img 
-                        src={`https://cr8appdev.dcism.org/cr8images/qrs/${formData.paymentMethod}.jpg`}
-                        alt="QR Code"
-                        className="w-48 h-48 mx-auto border-4 border-white rounded-lg shadow-md"
-                      />
-                      <div className="text-center text-sm bg-purple bg-opacity-10 p-3 rounded-md">
-                        <p className="font-bold">NOTE: Please pay the exact amount of ₱{total.toFixed(2)}.</p>
-                      </div>
-                      <div>
-                        <label className="block font-outfit text-sm font-bold mb-2">Upload Proof of Payment *</label>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={handleFileChange}
+              <div>
+                <Card className="shadow-lg border-primary/10 bg-card/80 backdrop-blur-md">
+                  <CardContent className="p-6 md:p-8">
+                    <h2 className="text-xl font-bold tracking-tight mb-6">Customer Information</h2>
+                    <form onSubmit={handlePlaceOrder} className="space-y-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <Input
+                          label="First Name *"
+                          type="text"
+                          name="firstName"
+                          value={formData.firstName}
+                          onChange={handleInputChange}
                           required
-                          className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple file:bg-opacity-10 file:text-purple hover:file:bg-opacity-20 cursor-pointer"
+                        />
+                        <Input
+                          label="Last Name *"
+                          type="text"
+                          name="lastName"
+                          value={formData.lastName}
+                          onChange={handleInputChange}
+                          required
+                        />
+                        <Input
+                          label="Email *"
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          required
+                        />
+                        <Input
+                          label="Phone *"
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          required
+                          maxLength={11}
+                          pattern="09\d{9}"
+                          title="Please enter a valid 11-digit phone number starting with 09"
+                          placeholder="09XXXXXXXXX"
                         />
                       </div>
-                    </div>
-                  )}
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-green-600 text-white py-4 rounded-full font-lilita text-xl hover:bg-green-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed mt-6"
-                  >
-                    {isSubmitting ? 'PLACING ORDER...' : 'PLACE ORDER'}
-                  </button>
-                </form>
+                      <div className="pt-6 border-t border-border">
+                        <h3 className="text-lg font-semibold tracking-tight mb-4">Shipping Address</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          <div>
+                            <label className="block text-sm font-medium text-foreground mb-1.5">Region *</label>
+                            <select
+                              name="region"
+                              value={formData.region}
+                              onChange={handleInputChange}
+                              required
+                              className="flex h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
+                            >
+                              <option value="">Select Region</option>
+                              {regions.map(r => (
+                                <option key={r.code} value={r.code}>{r.name}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-foreground mb-1.5">Province *</label>
+                            <select
+                              name="province"
+                              value={formData.province}
+                              onChange={handleInputChange}
+                              required
+                              className="flex h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
+                            >
+                              <option value="">Select Province</option>
+                              {provinces.map(p => (
+                                <option key={p.code} value={p.code}>{p.name}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-foreground mb-1.5">City *</label>
+                            <select
+                              name="city"
+                              value={formData.city}
+                              onChange={handleInputChange}
+                              required
+                              className="flex h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
+                            >
+                              <option value="">Select City</option>
+                              {cities.map(c => (
+                                <option key={c.code} value={c.code}>{c.name}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-foreground mb-1.5">Barangay *</label>
+                            <select
+                              name="barangay"
+                              value={formData.barangay}
+                              onChange={handleInputChange}
+                              required
+                              className="flex h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
+                            >
+                              <option value="">Select Barangay</option>
+                              {barangays.map(b => (
+                                <option key={b.code} value={b.code}>{b.name}</option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        <div className="mt-5 space-y-5">
+                          <Input
+                            label="Street Address *"
+                            type="text"
+                            name="streetAddress"
+                            value={formData.streetAddress}
+                            onChange={handleInputChange}
+                            required
+                            placeholder="Building, House No."
+                          />
+
+                          <Input
+                            label="Postal Code *"
+                            type="text"
+                            name="postalCode"
+                            value={formData.postalCode}
+                            onChange={handleInputChange}
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-6 border-t border-border">
+                        <h3 className="text-lg font-semibold tracking-tight mb-4">Payment Method</h3>
+                        <div className="space-y-3">
+                          <label className="flex items-center p-4 border rounded-lg cursor-pointer transition-colors hover:bg-secondary/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                            <input
+                              type="radio"
+                              name="paymentMethod"
+                              value="gcash"
+                              onChange={handleInputChange}
+                              required
+                              className="mr-3 text-primary focus:ring-primary h-4 w-4"
+                            />
+                            <span className="font-medium text-foreground">GCash</span>
+                          </label>
+                          <label className="flex items-center p-4 border rounded-lg cursor-pointer transition-colors hover:bg-secondary/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                            <input
+                              type="radio"
+                              name="paymentMethod"
+                              value="bank"
+                              onChange={handleInputChange}
+                              className="mr-3 text-primary focus:ring-primary h-4 w-4"
+                            />
+                            <span className="font-medium text-foreground">Bank Transfer</span>
+                          </label>
+                          <label className="flex items-center p-4 border rounded-lg cursor-pointer transition-colors hover:bg-secondary/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                            <input
+                              type="radio"
+                              name="paymentMethod"
+                              value="maya"
+                              onChange={handleInputChange}
+                              className="mr-3 text-primary focus:ring-primary h-4 w-4"
+                            />
+                            <span className="font-medium text-foreground">Maya</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      {showQR && (
+                        <div className="pt-6 border-t border-border space-y-5 animate-fade-in">
+                          <h3 className="text-lg font-semibold tracking-tight">Complete Payment</h3>
+                          <div className="bg-secondary/30 p-4 rounded-xl flex flex-col items-center">
+                            <img 
+                              src={`https://cr8appdev.dcism.org/cr8images/qrs/${formData.paymentMethod}.jpg`}
+                              alt="QR Code"
+                              className="w-48 h-48 mx-auto border-4 border-card rounded-xl shadow-md mb-4"
+                            />
+                            <div className="text-center text-sm bg-destructive/10 text-destructive p-3 rounded-lg w-full">
+                              <p className="font-semibold">NOTE: Please pay the exact amount of ₱{total.toFixed(2)}.</p>
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-foreground mb-1.5">Upload Proof of Payment *</label>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              onChange={handleFileChange}
+                              required
+                              className="w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer border border-input rounded-md p-2 bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="pt-6">
+                        <Button
+                          type="submit"
+                          size="lg"
+                          disabled={isSubmitting}
+                          className="w-full h-14 text-lg font-bold shadow-md"
+                        >
+                          {isSubmitting ? 'PLACING ORDER...' : 'PLACE ORDER'}
+                        </Button>
+                      </div>
+                    </form>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
