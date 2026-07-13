@@ -415,11 +415,7 @@ const Shop = () => {
 
   return (
     <div className="bg-background min-h-screen flex flex-col font-sans">
-      <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b">
-        <div className="px-4 md:px-10 lg:px-20 mx-auto">
-          <Navbar showSearch={true} />
-        </div>
-      </div>
+      <Navbar showSearch={true} />
 
       {/* Premium Notification Toast */}
       {notification.show && (
