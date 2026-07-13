@@ -140,7 +140,7 @@ const NotificationSidebar = ({ isOpen, onClose, onNotificationRead }: Notificati
   return (
     <>
       <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 transition-opacity" onClick={onClose} aria-hidden="true" />
-      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-background shadow-2xl border-l sm:max-w-sm animate-slide-in-right flex flex-col">
+      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-background shadow-2xl border-l sm:max-w-sm animate-slide-in-right flex flex-col h-[100dvh]">
         <div className="flex items-center justify-between p-6 border-b">
           <h2 className="text-lg font-semibold tracking-tight">Notifications</h2>
           <Button variant="ghost" size="icon" onClick={onClose}>
