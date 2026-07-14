@@ -9,7 +9,7 @@ $allowed_origins = [
     'http://localhost:5173',
     'http://localhost:5174',
     'https://cr8appdev.dcism.org',
-    'https://cr8admin.dcism.org'
+    'https://cr8adminappdev.dcism.org'
 ];
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
@@ -33,6 +33,14 @@ define('DB_HOST', 'localhost');
 define('DB_USER', 's24103795_cr8appdev');
 define('DB_PASS', 'Asd1234123'); // <-- set the password for s24103795_cr8appdev
 define('DB_NAME', 's24103795_cr8appdev');
+
+// Email (Gmail SMTP) — used by the forgot-password feature.
+// MAIL_PASSWORD must be a Google "App password" (16 characters, no spaces),
+// NOT the normal Gmail login password. Create one at:
+// https://myaccount.google.com/apppasswords (requires 2-Step Verification).
+define('MAIL_USERNAME', 'paulsagarino1@gmail.com');
+define('MAIL_PASSWORD', 'xbkhuonpfvhwuoid');
+define('MAIL_FROM_NAME', 'CR8 Cebu');
 
 function getDbConnection() {
     $conn = USE_SQLITE

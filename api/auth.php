@@ -229,8 +229,8 @@ switch ($action) {
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = ''; //Removed for security purposes
-            $mail->Password   = ''; //Removed for security purposes
+            $mail->Username   = MAIL_USERNAME;
+            $mail->Password   = MAIL_PASSWORD;
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
             $mail->SMTPOptions = array(
@@ -241,7 +241,7 @@ switch ($action) {
                 )
             );
 
-            $mail->setFrom('ladykgutz@gmail.com', 'CR8 Cebu');
+            $mail->setFrom(MAIL_USERNAME, MAIL_FROM_NAME);
             $mail->addAddress($email);
             $mail->isHTML(true);
             $mail->Subject = 'Password Reset Request for CR8 Shop';
